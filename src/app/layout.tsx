@@ -157,6 +157,9 @@ export default function RootLayout({
           <LeadModal />
           <StickyMobileCTA />
         </LeadModalProvider>
+
+        {/* Origo Lab: visitas ao vivo, leads, WhatsApp, mapa de calor */}
+        <Script id="origo-lab" src="https://painel.origoprod.com/t.js" strategy="afterInteractive" />
       </body>
     </html>
   );
