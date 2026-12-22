@@ -103,12 +103,12 @@ export const FAQ: React.FC = () => {
         <div className={styles.finalBox}>
           <div className={styles.finalPortrait} aria-hidden="true">
             <Image
-              src="/pictures/1.png"
+              src="/pictures/ensaio/josimara-mesa.webp"
               alt=""
-              width={1080}
-              height={1350}
+              width={770}
+              height={841}
               className={styles.finalPortraitImage}
-              sizes="280px"
+              sizes="(max-width: 860px) 280px, 320px"
             />
           </div>
           <div className={styles.finalContent}>

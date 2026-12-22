@@ -19,9 +19,7 @@ export const Hero: React.FC = () => {
 
           <div className={styles.metaRow}>
             <span className={styles.metaItem}>{SITE_CONFIG.experienceYears}</span>
-            <span className={styles.metaSep} aria-hidden="true">•</span>
             <span className={styles.metaItem}>{SITE_CONFIG.specialization}</span>
-            <span className={styles.metaSep} aria-hidden="true">•</span>
             <span className={styles.metaItem}>Pernambuco e atendimento online</span>
           </div>
 
@@ -36,22 +34,15 @@ export const Hero: React.FC = () => {
         </div>
 
         <div className={styles.mediaCol}>
-          <div className={styles.frameContainer}>
-            <div className={styles.portraitFrame}>
-              <div className={styles.innerMat}>
-                <Image
-                  src="/pictures/7.png"
-                  alt="Dra. Josimara Lima, advogada previdenciária"
-                  width={1080}
-                  height={1350}
-                  className={styles.photoImage}
-                  priority
-                  sizes="(max-width: 992px) 520px, 620px"
-                />
-              </div>
-            </div>
-
-          </div>
+          <Image
+            src="/pictures/ensaio/josimara-blazer.webp"
+            alt="Dra. Josimara Lima, advogada previdenciária"
+            width={547}
+            height={794}
+            className={styles.photoImage}
+            priority
+            sizes="(max-width: 640px) 300px, (max-width: 992px) 360px, 460px"
+          />
         </div>
       </div>
     </section>

@@ -67,14 +67,21 @@
 }
 
 .metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-primary);
 }
 
-.metaSep {
-  color: var(--color-accent-light);
-  font-size: 0.9rem;
+.metaItem::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-light);
+  flex-shrink: 0;
 }
 
 .ctaWrapper {
@@ -95,74 +102,32 @@
 }
 
 .mediaCol {
+  position: relative;
   display: flex;
   justify-content: center;
   align-self: stretch;
   align-items: flex-end;
-  min-height: 680px;
 }
 
-.frameContainer {
-  position: relative;
-  width: 100%;
-  max-width: clamp(480px, 38vw, 640px);
-  min-height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.frameContainer::before {
+/* Arco atrás do retrato: a foto nasce da base da seção */
+.mediaCol::before {
   content: "";
   position: absolute;
-  inset: 8% -10% 0 10%;
-  border-radius: 52% 48% 0 0;
-  background:
-    radial-gradient(circle at 48% 24%, rgba(255, 255, 255, 0.7), rgba(90, 167, 217, 0.24) 42%, transparent 70%);
-  filter: blur(2px);
-}
-
-.portraitFrame {
-  position: relative;
-  width: 100%;
-  min-height: 680px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.innerMat {
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  position: relative;
-  overflow: visible;
-}
-
-.innerMat::after {
-  content: "";
-  position: absolute;
+  bottom: 0;
   left: 50%;
-  bottom: -1px;
-  z-index: 2;
-  width: min(136%, 760px);
-  height: 150px;
+  width: min(100%, 460px);
+  height: 82%;
   transform: translateX(-50%);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(247, 251, 255, 0.88) 52%, #f7fbff 86%),
-    linear-gradient(90deg, rgba(247, 251, 255, 0), rgba(247, 251, 255, 0.95) 18%, rgba(247, 251, 255, 0.95) 82%, rgba(247, 251, 255, 0));
-  pointer-events: none;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, #a9cdec 0%, #cfe4f6 60%, #e4f1fb 100%);
 }
 
 .photoImage {
   position: relative;
   z-index: 1;
-  width: min(101%, 680px);
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 30px 34px rgba(8, 31, 61, 0.28));
-  transform: translateY(0);
+  width: auto;
+  height: 640px;
+  max-width: none;
 }
 
 @media (max-width: 992px) {
@@ -180,21 +145,12 @@
     padding-bottom: 0;
   }
 
-  .mediaCol {
-    min-height: 500px;
+  .mediaCol::before {
+    width: 380px;
   }
 
-  .frameContainer {
-    max-width: 580px;
-    min-height: 500px;
-  }
-
-  .portraitFrame {
-    min-height: 500px;
-  }
-
-  .innerMat::after {
-    height: 120px;
+  .photoImage {
+    height: 500px;
   }
 }
 
@@ -216,25 +172,11 @@
     gap: var(--space-2);
   }
 
-  .mediaCol {
-    min-height: 400px;
-  }
-
-  .frameContainer {
-    max-width: 560px;
-    min-height: 420px;
-  }
-
-  .portraitFrame {
-    min-height: 420px;
-  }
-
-  .innerMat::after {
-    height: 96px;
+  .mediaCol::before {
+    width: min(100%, 320px);
   }
 
   .photoImage {
-    width: min(145%, 560px);
-    transform: translateY(10px);
+    height: 410px;
   }
 }

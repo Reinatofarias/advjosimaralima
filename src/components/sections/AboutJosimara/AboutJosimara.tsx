@@ -10,20 +10,14 @@ export const AboutJosimara: React.FC = () => {
       <div className="container">
         <div className={styles.wrapper}>
           <div className={styles.imageCol}>
-            <div className={styles.frameWrapper}>
-              <div className={styles.portraitFrame}>
-                <div className={styles.innerMat}>
-                  <Image
-                    src="/pictures/6.png"
-                    alt="Dra. Josimara Lima em atendimento profissional"
-                    width={1080}
-                    height={1350}
-                    className={styles.aboutPhoto}
-                    sizes="(max-width: 992px) 540px, 650px"
-                  />
-                </div>
-              </div>
-            </div>
+            <Image
+              src="/pictures/ensaio/josimara-poltrona.webp"
+              alt="Dra. Josimara Lima sentada em uma poltrona, de blazer"
+              width={853}
+              height={1066}
+              className={styles.aboutPhoto}
+              sizes="(max-width: 640px) 100vw, 500px"
+            />
           </div>
 
           <div className={styles.infoCol}>

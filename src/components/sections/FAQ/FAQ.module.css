@@ -107,57 +107,32 @@
 
 /* Bloco Final de Fechamento Editorial */
 .finalBox {
-  max-width: 980px;
-  margin: 0 auto;
-  min-height: 238px;
-  background:
-    linear-gradient(90deg, rgba(18, 55, 102, 0.92), rgba(18, 55, 102, 0.97) 38%, rgba(18, 55, 102, 0.94)),
-    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.14), transparent 34%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: var(--space-10) var(--space-10) var(--space-10) 280px;
-  border-radius: var(--radius-lg);
+  max-width: 1040px;
+  margin: 72px auto 0;
+  min-height: 290px;
+  background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  padding: var(--space-10) var(--space-10) var(--space-10) 372px;
+  border-radius: var(--radius-2xl);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-8);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-6);
   box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  overflow: hidden;
   position: relative;
 }
 
-.finalBox::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(90deg, rgba(18, 55, 102, 0.28), rgba(18, 55, 102, 0.94) 32%, rgba(18, 55, 102, 0.58) 100%),
-    linear-gradient(180deg, rgba(18, 55, 102, 0), rgba(18, 55, 102, 0.88) 86%);
-  pointer-events: none;
-}
-
+/* A foto apoia os braços na base do cartão e ultrapassa o topo */
 .finalPortrait {
   position: absolute;
-  z-index: 0;
-  left: 14px;
+  left: 28px;
   bottom: 0;
-  width: 280px;
-  height: 250px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: visible;
   pointer-events: none;
 }
 
 .finalPortraitImage {
-  width: 292px;
+  width: 316px;
   height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.34));
-  transform: translate(-6px, 34px);
 }
 
 .finalContent {
@@ -187,22 +162,25 @@
 
 @media (max-width: 860px) {
   .finalBox {
-    flex-direction: column;
-    align-items: flex-start;
+    margin-top: 0;
     min-height: auto;
-    padding: var(--space-8) var(--space-6) var(--space-8) 148px;
+    padding: 0 var(--space-6) var(--space-8);
   }
 
   .finalPortrait {
-    left: -18px;
-    width: 160px;
-    height: 100%;
-    opacity: 0.56;
+    position: static;
+    align-self: center;
+    margin-bottom: calc(var(--space-6) * -1);
+    padding-top: var(--space-6);
   }
 
   .finalPortraitImage {
-    width: 190px;
-    transform: translate(-12px, 30px);
+    width: 250px;
+  }
+
+  .finalContent {
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
   }
 
   .finalAction {
@@ -229,13 +207,5 @@
 
   .questionText {
     font-size: 0.95rem;
-  }
-
-  .finalBox {
-    padding: var(--space-8) var(--space-6);
-  }
-
-  .finalPortrait {
-    display: none;
   }
 }
