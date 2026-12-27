@@ -450,7 +450,7 @@
   var DIAS_LONGO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   var nome = function (a) { return NOMES[a] || a || '(sem nome)'; };
   var fmt = function (n) { return (Math.round(+n || 0)).toLocaleString('pt-BR'); };
-  var pct = function (a, b) { return b ? Math.round((a / b) * 1000) / 10 : 0; };
+  var pct = function (a, b) { return +b ? Math.round((a / b) * 1000) / 10 : 0; };
   var pctTxt = function (a, b) { return pct(a, b).toLocaleString('pt-BR') + '%'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var graficos = {}, ultimo = null, frasesAtuais = [], notas = [], leads = [], ads = null, adsErro = '';
