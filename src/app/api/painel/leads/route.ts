@@ -10,7 +10,7 @@ export const GET = protegida(async (req) => {
   const ini = new Date(req.nextUrl.searchParams.get('ini') ?? ''), fim = new Date(req.nextUrl.searchParams.get('fim') ?? '');
   if (isNaN(+ini) || isNaN(+fim)) return json({ erro: 'Período inválido.' }, 400);
   const { rows } = await (await db()).query(
-    `SELECT id, ts, nome, telefone, servico, perfil, cta_origin, origem, utm_campaign, utm_term, na_planilha, status, nota
+    `SELECT id, ts, nome, telefone, servico, perfil, cta_origin, origem, utm_campaign, utm_term, na_planilha, status, nota, importado
      FROM leads WHERE ts >= $1 AND ts < $2 ORDER BY ts DESC LIMIT 2000`, [ini, fim]);
   return json({ leads: rows });
 });

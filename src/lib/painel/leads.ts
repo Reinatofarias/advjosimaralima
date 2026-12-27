@@ -1,7 +1,7 @@
 import { db, temBanco } from './db';
 import { hostDe, origemDe } from './origem';
 
-export const STATUS_LEAD = ['novo', 'atendimento', 'cliente', 'sem_direito', 'sem_resposta', 'teste'];
+export const STATUS_LEAD = ['novo', 'atendimento', 'cliente', 'perdido', 'sem_direito', 'sem_resposta', 'teste'];
 
 interface Lead {
   lead_id: string; nome: string; telefone: string; servico_id: string; perfil: string; cta_origin: string;

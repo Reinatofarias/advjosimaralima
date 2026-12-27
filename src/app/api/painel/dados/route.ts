@@ -46,14 +46,13 @@ export const GET = protegida(async (req) => {
   const porVisitante = (coluna: string, limite: number) =>
     q(`SELECT ${coluna} AS nome, count(DISTINCT visitante) AS visitantes FROM eventos
        WHERE tipo='view' AND ${W} GROUP BY 1 ORDER BY 2 DESC LIMIT ${limite}`);
-  const leadsPor = (coluna: string) =>
-    q(`SELECT coalesce(nullif(${coluna},''),'(não informado)') AS nome, count(*) AS n FROM leads WHERE ${WL} GROUP BY 1 ORDER BY 2 DESC LIMIT 15`, L);
+  const leadsPor = (coluna: string, filtro = '') =>
+    q(`SELECT coalesce(nullif(${coluna},''),'(não informado)') AS nome, count(*) AS n FROM leads WHERE ${WL} ${filtro} GROUP BY 1 ORDER BY 2 DESC LIMIT 15`, L);
   const cliques = (params: unknown[]) =>
     q(`SELECT alvo, count(*) AS cliques, count(DISTINCT visitante) AS pessoas
        FROM eventos WHERE tipo='clique' AND ${W} GROUP BY alvo ORDER BY cliques DESC`, params);
 
-  const [resumo, anterior, contatos, contatosAnt, serie, leadsSerie, links, linksAnt, linksSerie, origens, dispositivos, sistemas,
-    navegadores, cidades, horas, rolagem, campanhas, leadsServico, leadsStatus, leadsOrigem, leadsBotao, primeiro] = await Promise.all([
+  const [resumo, anterior, contatos, contatosAnt, serie, leadsSerie, links, linksAnt, linksSerie, origens, dispositivos, cidades, horas, rolagem, leadsServico, leadsStatus, leadsOrigem, leadsBotao, primeiro] = await Promise.all([
     q(RESUMO), q(RESUMO, Pant), q(RESUMO_LEADS, L), q(RESUMO_LEADS, Lant),
     q(`SELECT to_char(date_trunc($4, ts AT TIME ZONE '${TZ}'), 'YYYY-MM-DD"T"HH24') AS p,
               count(*) FILTER (WHERE tipo='view') AS visualizacoes,
@@ -68,17 +67,14 @@ export const GET = protegida(async (req) => {
     q(`SELECT origem, count(DISTINCT visitante) FILTER (WHERE tipo='view') AS visitantes,
               count(*) FILTER (WHERE tipo='clique') AS cliques
        FROM eventos WHERE ${W} GROUP BY origem ORDER BY visitantes DESC LIMIT 12`),
-    porVisitante('dispositivo', 5), porVisitante('so', 8), porVisitante('navegador', 8),
+    porVisitante('dispositivo', 5),
     q(`SELECT coalesce(cidade,'Não identificada') AS cidade, estado, count(DISTINCT visitante) AS visitantes
        FROM eventos WHERE tipo='view' AND ${W} GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 15`),
     q(`SELECT extract(dow FROM ts AT TIME ZONE '${TZ}')::int AS dia, extract(hour FROM ts AT TIME ZONE '${TZ}')::int AS hora, count(*)::int AS n
        FROM eventos WHERE tipo='view' AND ${W} GROUP BY 1, 2`),
     q(`SELECT max(valor) AS v FROM eventos WHERE tipo='rolagem' AND ${W} GROUP BY sessao`),
-    q(`SELECT utm_campaign AS campanha, coalesce(utm_source,'') AS fonte,
-              count(DISTINCT visitante) FILTER (WHERE tipo='view') AS visitantes, count(*) FILTER (WHERE tipo='clique') AS cliques
-       FROM eventos WHERE ${W} AND utm_campaign IS NOT NULL GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 10`),
-    leadsPor('servico'), leadsPor('status'), leadsPor('origem'), leadsPor('cta_origin'),
-    q(`SELECT least((SELECT min(ts) FROM eventos), (SELECT min(ts) FROM leads)) AS primeiro`, []),
+    leadsPor('servico'), leadsPor('status'), leadsPor('origem', 'AND NOT importado'), leadsPor('cta_origin', 'AND NOT importado'),
+    q(`SELECT least((SELECT min(ts) FROM eventos), (SELECT min(ts) FROM leads WHERE NOT importado)) AS primeiro, (SELECT min(ts) FROM leads) AS contato`, []),
   ]);
 
   const faixas: Record<number, number> = { 25: 0, 50: 0, 75: 0, 100: 0 };
@@ -86,8 +82,8 @@ export const GET = protegida(async (req) => {
 
   return json({
     resumo: { ...resumo[0], ...contatos[0] }, anterior: { ...anterior[0], ...contatosAnt[0] },
-    serie, leadsSerie, links, linksAnt, linksSerie, origens, dispositivos, sistemas, navegadores, cidades, horas,
-    rolagem: { sessoes: rolagem.length, faixas }, campanhas, leadsServico, leadsStatus, leadsOrigem, leadsBotao,
-    primeiroEvento: primeiro[0].primeiro,
+    serie, leadsSerie, links, linksAnt, linksSerie, origens, dispositivos, cidades, horas,
+    rolagem: { sessoes: rolagem.length, faixas }, leadsServico, leadsStatus, leadsOrigem, leadsBotao,
+    primeiroEvento: primeiro[0].primeiro, primeiroContato: primeiro[0].contato,
   });
 });

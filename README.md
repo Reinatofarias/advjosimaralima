@@ -151,6 +151,7 @@ npm run start
 - **Endereço:** `/painel-administrativo` (página à parte em `public/painel-administrativo/`, sem GTM nem Google Ads; dados em `/api/painel/*`).
 - **Variáveis na Vercel:** `PAINEL_SENHA` (senha de acesso; trocar derruba os acessos abertos) e `DATABASE_URL` (criada ao ligar um banco Neon ao projeto). Sem elas o site funciona normalmente e o painel fica fechado. As tabelas são criadas sozinhas.
 - **Contatos:** `/api/lead` continua enviando para o Make e guarda uma cópia no banco. Se o Make falhar, o contato aparece no painel como "não chegou à planilha". Se o banco falhar, o formulário não é afetado.
+- **Planilha:** o botão "Importar da planilha" (aba Contatos) recebe a planilha colada e pode ser repetido (`lib/painel/planilha.ts`). Esses contatos ficam sem origem e sem botão, porque a planilha não guarda isso.
 - **Medição:** `components/analytics/Medicao.tsx` envia para `/api/t`. Eventos têm retenção de 13 meses; contatos ficam até serem apagados no painel.
 - **Google Ads:** vem do Origo OS (`/api/metricas/google`), que reconhece este projeto pelo token OIDC da Vercel. Só responde ao site em produção, não às prévias.
 - **Prévias:** visitas contam como internas e contatos entram como "Teste".

@@ -57,6 +57,9 @@ const TABELAS = `
     nota         text NOT NULL DEFAULT ''
   );
   CREATE INDEX IF NOT EXISTS leads_ts_idx ON leads (ts);
+  -- contatos trazidos da planilha: da_planilha guarda a situação e a observação da última importação
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS importado boolean NOT NULL DEFAULT false;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS da_planilha text;
 
   CREATE TABLE IF NOT EXISTS anotacoes (
     id     bigserial PRIMARY KEY,

@@ -162,6 +162,8 @@
   .notas .x{margin-left:auto;border:0;background:none;color:var(--texto-3);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:6px}
   .notas .x:hover{color:var(--desce);background:var(--desce-bg)}
 
+  .fonte{font-weight:500;text-transform:none;letter-spacing:0;color:var(--texto-3);font-size:12px;margin-left:8px}
+  #importar textarea{display:block;width:100%;margin:10px 0;border:1px solid #D1D5DB;border-radius:8px;padding:10px;font:12px/1.4 monospace;resize:vertical}
   .leads{min-width:1040px!important}
   .leads td{padding:10px 14px 10px 0;font-size:13.5px;vertical-align:top}
   .leads a{color:var(--marca);font-weight:600;white-space:nowrap}
@@ -259,7 +261,6 @@
           <option value="ano">ano</option>
         </select>
       </label>
-      <label class="chave"><input type="checkbox" id="internos"> incluir acessos da equipe</label>
     </div>
   </div>
 
@@ -283,16 +284,16 @@
     </section>
 
     <section class="secao">
-      <h2>Visão geral</h2>
+      <h2>Visão geral <span class="fonte">Fonte: formulário do site, planilha e Google Ads</span></h2>
       <div class="kpis" id="kpis"></div>
-      <div class="kpis menor" id="kpis2"></div>
+      <div class="kpis menor med" id="kpis2"></div>
     </section>
 
     <section class="secao">
-      <h2>Evolução</h2>
+      <h2>Evolução <span class="fonte">Fonte: formulário do site, planilha e medição da página</span></h2>
       <div class="cartao">
-        <h3>Pessoas e contatos <span class="sec" id="lbl-agrupar" style="font-weight:500;color:var(--texto-3)"></span></h3>
-        <p class="desc">Quantas pessoas abriram a página, quantas vezes o formulário foi aberto e quantos contatos chegaram.</p>
+        <h3><span id="tit-serie">Pessoas e contatos</span> <span class="sec" id="lbl-agrupar" style="font-weight:500;color:var(--texto-3)"></span></h3>
+        <p class="desc med">Quantas pessoas abriram a página, quantas vezes o formulário foi aberto e quantos contatos chegaram.</p>
         <div class="corpo graf"><canvas id="g-serie" aria-label="Gráfico de pessoas, aberturas do formulário e contatos ao longo do tempo"></canvas></div>
         <ul class="notas" id="notas"></ul>
         <form class="form-linha" id="form-nota">
@@ -304,7 +305,7 @@
     </section>
 
     <section class="secao">
-      <h2>Google Ads</h2>
+      <h2>Google Ads <span class="fonte">Fonte: conta da Dra. Josimara no Google Ads</span></h2>
       <p class="desc" id="ads-msg" style="font-size:13.5px;color:var(--texto-3);margin-bottom:12px"></p>
       <div id="ads-corpo" class="oculto">
         <div class="kpis" id="ads-kpis" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
@@ -327,46 +328,34 @@
     </section>
 
     <section class="secao">
-      <h2>Contatos</h2>
+      <h2>Contatos <span class="fonte">Fonte: formulário do site e planilha</span></h2>
       <div class="grade">
-        <div class="cartao">
-          <h3>Da visita ao contato</h3>
-          <p class="desc">Em que ponto as pessoas param antes de enviar o formulário.</p>
-          <div class="corpo" id="t-etapas"></div>
-        </div>
         <div class="cartao">
           <h3>Assunto dos contatos</h3>
           <p class="desc">O que a pessoa marcou no formulário.</p>
           <div class="corpo" id="t-assuntos"></div>
         </div>
+        <div class="cartao">
+          <h3>Situação do atendimento</h3>
+          <p class="desc">Em que pé está cada contato, conforme a aba Contatos.</p>
+          <div class="corpo" id="t-leads-status"></div>
+        </div>
       </div>
-      <div class="grade tres" style="margin-top:12px">
+      <div class="grade tres med" style="margin-top:12px">
+        <div class="cartao"><h3>Da visita ao contato</h3><div class="corpo" id="t-etapas"></div></div>
         <div class="cartao"><h3>De onde vieram os contatos</h3><div class="corpo" id="t-leads-origem"></div></div>
         <div class="cartao"><h3>Botão que gerou o contato</h3><div class="corpo" id="t-leads-botao"></div></div>
-        <div class="cartao"><h3>Situação do atendimento</h3><div class="corpo" id="t-leads-status"></div></div>
       </div>
     </section>
 
-    <section class="secao">
-      <h2>Botões da página</h2>
+    <section class="secao med">
+      <h2>Cliques em cada botão da página <span class="fonte">Fonte: medição da página</span></h2>
       <div class="links-grade" id="cards-links"></div>
-      <div class="grade">
-        <div class="cartao">
-          <h3>Cliques em cada botão</h3>
-          <p class="desc">Vezes que cada botão abriu o formulário e quantas pessoas diferentes clicaram.</p>
-          <div class="corpo" id="t-links"></div>
-        </div>
-        <div class="cartao">
-          <h3>Cliques por parte da página</h3>
-          <p class="desc">Em que parte da página estavam os botões clicados, ao longo do tempo.</p>
-          <div class="corpo graf"><canvas id="g-links-serie" aria-label="Cliques por parte da página ao longo do tempo"></canvas></div>
-        </div>
-      </div>
     </section>
 
-    <section class="secao">
-      <h2>Público</h2>
-      <div class="grade">
+    <section class="secao med">
+      <h2>Público <span class="fonte">Fonte: medição da página</span></h2>
+      <div class="grade tres">
         <div class="cartao">
           <h3>De onde vieram</h3>
           <p class="desc">Canal que trouxe as pessoas e quantos cliques geraram.</p>
@@ -377,16 +366,16 @@
           <p class="desc">Localização aproximada pela rede de internet.</p>
           <div class="corpo" id="t-cidades"></div>
         </div>
-      </div>
-      <div class="grade tres" style="margin-top:12px">
-        <div class="cartao"><h3>Aparelho</h3><div class="corpo" id="t-disp"></div></div>
-        <div class="cartao"><h3>Sistema</h3><div class="corpo" id="t-so"></div></div>
-        <div class="cartao"><h3>Navegador ou app</h3><div class="corpo" id="t-nav"></div></div>
+        <div class="cartao">
+          <h3>Aparelho</h3>
+          <p class="desc">Celular, computador ou tablet.</p>
+          <div class="corpo" id="t-disp"></div>
+        </div>
       </div>
     </section>
 
-    <section class="secao">
-      <h2>Comportamento</h2>
+    <section class="secao med">
+      <h2>Comportamento <span class="fonte">Fonte: medição da página</span></h2>
       <div class="grade">
         <div class="cartao">
           <h3>Dias e horários de maior acesso</h3>
@@ -398,10 +387,6 @@
           <p class="desc">Percentual das visitas que chegou a cada ponto.</p>
           <div class="corpo" id="rolagem"></div>
         </div>
-      </div>
-      <div class="cartao oculto" id="b-campanhas" style="margin-top:12px">
-        <h3>Campanhas (links com UTM)</h3>
-        <div class="corpo" id="t-campanhas"></div>
       </div>
     </section>
 
@@ -421,7 +406,13 @@
           <input type="text" id="l-busca" placeholder="Buscar por nome ou telefone" aria-label="Buscar contato">
           <select id="l-status" aria-label="Filtrar por situação"></select>
           <button class="btn sec" id="btn-leads-csv" type="button">Baixar contatos</button>
+          <button class="btn sec" id="btn-importar" type="button" aria-expanded="false" aria-controls="importar">Importar da planilha</button>
         </div>
+        <form id="importar" class="oculto">
+          <p class="desc">Abra a planilha de leads, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole aqui. Quem já está no painel não é duplicado, e o que você mudou no painel não é alterado.</p>
+          <textarea id="imp-texto" rows="5" aria-label="Dados copiados da planilha" placeholder="Cole aqui"></textarea>
+          <button class="btn pri" type="submit">Importar contatos</button>
+        </form>
         <span class="form-msg" id="l-msg" role="status"></span>
         <div class="corpo tabela-larga" id="t-leads"></div>
       </div>
@@ -482,7 +473,7 @@
       case 'mes': return [new Date(hoje.getFullYear(), hoje.getMonth(), 1), amanha, 'dia'];
       case 'mesant': return [new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1), new Date(hoje.getFullYear(), hoje.getMonth(), 1), 'dia'];
       case 'ano': return [new Date(hoje.getFullYear(), 0, 1), amanha, 'mes'];
-      case 'tudo': return [new Date(2026, 10, 1), amanha, 'mes'];
+      case 'tudo': return [new Date(2026, 8, 1), amanha, 'mes'];
     }
   }
   function aplicarPreset(p) {
@@ -502,7 +493,6 @@
     });
   });
   $('#agrupar').addEventListener('change', carregar);
-  $('#internos').addEventListener('change', carregar);
   aplicarPreset('30d');
 
   function textoComparacao() {
@@ -517,7 +507,7 @@
   // ---------- carregar ----------
   function carregar() {
     var u = '/api/painel/dados?ini=' + encodeURIComponent(periodo.ini.toISOString()) + '&fim=' + encodeURIComponent(periodo.fim.toISOString()) +
-      '&agrupar=' + $('#agrupar').value + '&internos=' + ($('#internos').checked ? 1 : 0) +
+      '&agrupar=' + $('#agrupar').value +
       (periodo.antIni ? '&antIni=' + encodeURIComponent(periodo.antIni.toISOString()) + '&antFim=' + encodeURIComponent(periodo.antFim.toISOString()) : '');
     document.querySelectorAll('.periodo-txt').forEach(function (p) { p.innerHTML = 'Período: <b>' + textoPeriodo() + '</b>. As variações comparam com ' + textoComparacao() + '.'; });
     return fetch(u, { credentials: 'same-origin' }).then(function (r) {
@@ -525,7 +515,7 @@
       return r.json();
     }).then(function (d) {
       if (d.erro) return aviso(d.erro);
-      aviso(''); ultimo = d; preencherMeses(d.primeiroEvento);
+      aviso(''); ultimo = d; preencherMeses(d.primeiroContato || d.primeiroEvento);
       return carregarExtras().then(function () { desenhar(d); });
     }).catch(function (e) { if (e !== 0) aviso('Não foi possível carregar os dados agora.'); });
   }
@@ -680,13 +670,13 @@
       ['Cliques no anúncio', fmt(t.cliques), custo(t.investimento, t.cliques) + ' por clique', variacao(t.cliques, a.cliques)],
       ['Conversões', dec1(t.conversoes), custo(t.investimento, t.conversoes) + ' por conversão', variacao(t.conversoes, a.conversoes)],
       ['Vezes exibido', fmt(t.impressoes), pctTxt(t.cliques, t.impressoes) + ' clicaram', variacao(t.impressoes, a.impressoes)],
-      ['Contatos vindos do anúncio', fmt(c.leads), c.leads ? (custoLead ? reais(custoLead) + ' por contato' : 'formulários enviados') : 'formulários enviados', null]
+      ['Contatos vindos do anúncio', c.medido.n || c.leads ? fmt(c.leads) : '—', !c.medido.n && !c.leads ? 'origem não registrada' : c.leads ? (custoLead ? reais(custoLead) + ' por contato' : 'formulários enviados') : 'formulários enviados', null]
     ];
   }
   function textoAds(c) {
     return (c.dias.length ? 'De ' + diaBr(c.dias[0].dia) + ' a ' + diaBr(c.dias[c.dias.length - 1].dia) + '. ' : 'Sem anúncios neste período. ') +
       'Conversão é o que está configurado como principal no Google Ads; contato é quem enviou o formulário do site.' +
-      (c.desde && c.dias.length && c.dias[0].dia < c.desde ? ' O painel registra contatos desde ' + diaBr(c.desde) + ', e o custo por contato conta a partir desse dia.' : '');
+      (c.desde && c.dias.length && c.dias[0].dia < c.desde ? ' O painel sabe quais contatos vieram do anúncio desde ' + diaBr(c.desde) + ', e o custo por contato conta a partir desse dia.' : '');
   }
   function textoCampanhas(c) {
     return c.campanhas.length && c.dias.length && c.campDesde > c.dias[0].dia ? 'A separação por campanha existe desde ' + diaBr(c.campDesde) + ', por isso a soma pode ficar menor que o total.' : 'Resultado de cada campanha no período.';
@@ -738,7 +728,7 @@
   }
 
   // ---------- contatos ----------
-  var STATUS = { novo: 'Novo', atendimento: 'Em atendimento', cliente: 'Virou cliente', sem_direito: 'Sem direito', sem_resposta: 'Não respondeu', teste: 'Teste (não conta)' };
+  var STATUS = { novo: 'Novo', atendimento: 'Em atendimento', cliente: 'Virou cliente', perdido: 'Não fechou', sem_direito: 'Sem direito', sem_resposta: 'Não respondeu', teste: 'Teste (não conta)' };
   var SERVICOS = { salario_maternidade: 'Salário-maternidade', beneficio_negado: 'O INSS negou o pedido', gravidez_risco: 'Afastamento por gravidez de risco', bpc_loas: 'BPC para filho com deficiência', pensao_morte: 'Pensão por morte', aposentadoria_rural: 'Aposentadoria rural da mulher', outro: 'Outro assunto no INSS' };
   var servico = function (s) { return SERVICOS[s] || s; };
   $('#l-status').innerHTML = '<option value="">Todas as situações</option>' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '">' + STATUS[s] + '</option>'; }).join('');
@@ -758,7 +748,7 @@
         return '<tr data-id="' + l.id + '"><td class="num">' + new Date(l.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</td>' +
           '<td><span class="nome">' + esc(l.nome) + '</span><br><a href="https://wa.me/' + esc(l.telefone) + '" target="_blank" rel="noopener noreferrer">' + esc(fone(l.telefone)) + '</a>' + (l.na_planilha ? '' : '<br><span class="alerta">não chegou à planilha</span>') + '</td>' +
           '<td>' + esc(servico(l.servico)) + (l.perfil ? '<br><span class="sec">' + esc(l.perfil) + '</span>' : '') + '</td>' +
-          '<td>' + esc(l.origem) + '<br><span class="sec">' + esc(nome(l.cta_origin)) + '</span></td>' +
+          '<td>' + (l.importado ? 'Planilha<br><span class="sec">origem não registrada' : esc(l.origem) + [l.utm_campaign && 'Campanha: ' + l.utm_campaign, l.utm_term && 'Palavra: ' + l.utm_term, 'Botão: ' + nome(l.cta_origin)].filter(Boolean).map(function (x) { return '<br><span class="sec">' + esc(x) + '</span>'; }).join('') + '<span>') + '</span></td>' +
           '<td><select data-campo="status" class="st-' + l.status + '" aria-label="Situação de ' + esc(l.nome) + '">' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + STATUS[s] + '</option>'; }).join('') + '</select></td>' +
           '<td><input type="text" data-campo="nota" maxlength="500" value="' + esc(l.nota) + '" placeholder="Anotar" aria-label="Observação sobre ' + esc(l.nome) + '"></td>' +
           '<td class="n"><button class="x" type="button" data-apagar>apagar</button></td></tr>';
@@ -781,8 +771,19 @@
   });
   $('#btn-leads-csv').addEventListener('click', function () {
     baixarCsv([['Data', 'Nome', 'WhatsApp', 'Assunto', 'Perfil', 'De onde veio', 'Botão', 'Campanha', 'Palavra', 'Situação', 'Observação']].concat(leadsVisiveis().map(function (l) {
-      return [new Date(l.ts).toLocaleString('pt-BR'), l.nome, fone(l.telefone), servico(l.servico), l.perfil, l.origem, nome(l.cta_origin), l.utm_campaign, l.utm_term, STATUS[l.status], l.nota];
+      return [new Date(l.ts).toLocaleString('pt-BR'), l.nome, fone(l.telefone), servico(l.servico), l.perfil, l.importado ? 'Planilha' : l.origem, l.importado ? '' : nome(l.cta_origin), l.utm_campaign, l.utm_term, STATUS[l.status], l.nota];
     })), 'Contatos Dra Josimara ');
+  });
+  $('#btn-importar').addEventListener('click', function () {
+    var fechado = $('#importar').classList.toggle('oculto'); this.setAttribute('aria-expanded', !fechado); if (!fechado) $('#imp-texto').focus();
+  });
+  $('#importar').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = this.querySelector('button'); b.disabled = true; $('#l-msg').textContent = 'Importando…';
+    enviarJSON('/api/painel/leads/importar', 'POST', { texto: $('#imp-texto').value }).then(function (j) {
+      $('#imp-texto').value = ''; $('#importar').classList.add('oculto'); $('#btn-importar').setAttribute('aria-expanded', false);
+      $('#l-msg').textContent = fmt(j.lidos) + ' contatos lidos: ' + fmt(j.novos) + ' novos e ' + fmt(j.atualizados) + ' atualizados.' + (j.ignoradas ? ' ' + fmt(j.ignoradas) + ' linhas sem data, nome ou número ficaram de fora.' : '');
+      return carregar();
+    }).catch(function (er) { $('#l-msg').textContent = 'Não foi importado: ' + er.message; }).then(function () { b.disabled = false; });
   });
   function abrirAba(a) {
     document.querySelectorAll('#abas button').forEach(function (b) { var on = b.dataset.aba === a; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
@@ -802,24 +803,32 @@
     return arr.map(function (x) { return { nome: rotuloDe(x.nome), valor: +x.n, cols: [fmt(x.n), pctTxt(+x.n, t)] }; });
   }
 
+  // ---------- início da medição ----------
+  // Contatos e Google Ads têm histórico anterior à medição das visitas.
+  function inicioMedicao(d) { return d.primeiroEvento ? d0(new Date(d.primeiroEvento)) : d0(new Date()); }
+  function medicaoParcial(d) { return periodo.ini < inicioMedicao(d); }
+
   // ---------- frases de resumo ----------
   function gerarFrases(d) {
     var r = d.resumo || {}, a = d.anterior || {}, f = [];
     var vis = +r.visitantes || 0;
-    if (!vis) return ['Ainda não há acessos registrados neste período.'];
-    f.push('<b>' + fmt(vis) + (vis === 1 ? ' pessoa</b> acessou' : ' pessoas</b> acessaram') + ' a página e <b>' + fmt(r.leads) + (+r.leads === 1 ? ' enviou' : ' enviaram') + ' o formulário</b> de contato.');
-    if (+a.visitantes) {
+    var parcial = medicaoParcial(d);
+    if (!vis && !+r.leads && !(ads && ads.dias.length)) return ['Ainda não há acessos registrados neste período.'];
+    if (parcial || !vis) f.push('<b>' + fmt(r.leads) + (+r.leads === 1 ? ' pessoa</b> enviou' : ' pessoas</b> enviaram') + ' o formulário de contato.');
+    else f.push('<b>' + fmt(vis) + (vis === 1 ? ' pessoa</b> acessou' : ' pessoas</b> acessaram') + ' a página e <b>' + fmt(r.leads) + (+r.leads === 1 ? ' enviou' : ' enviaram') + ' o formulário</b> de contato.');
+    if (vis && +a.visitantes) {
       var v = Math.round(((vis - a.visitantes) / a.visitantes) * 100);
       f.push((periodo.antIni ? 'Em relação a ' + NOME_MES[periodo.antIni.getMonth()] + (periodo.parcial ? ' (mesmos dias)' : '') : 'Em relação ao período anterior') + ', o número de pessoas ' + (v > 0 ? '<b>cresceu ' + v + '%</b>' : v < 0 ? '<b>caiu ' + Math.abs(v) + '%</b>' : 'ficou estável') + ' (antes: ' + fmt(a.visitantes) + ').');
     }
-    if (+a.leads) f.push('Os contatos passaram de ' + fmt(a.leads) + ' para <b>' + fmt(r.leads) + '</b>.');
+    if (+a.leads && +a.leads !== +r.leads) f.push('Os contatos passaram de ' + fmt(a.leads) + ' para <b>' + fmt(r.leads) + '</b>.');
     var cp = resumoAds(d);
     if (cp && cp.total.n) f.push('No Google Ads foram <b>' + reais(cp.total.investimento) + ' investidos</b>, com ' + fmt(cp.total.cliques) + ' cliques e <b>' + dec1(cp.total.conversoes) + ' conversões</b>' + (cp.total.conversoes ? ', a ' + custo(cp.total.investimento, cp.total.conversoes) + ' cada' : '') + '.');
     var S = d.leadsServico || [];
     if (S.length) f.push('O assunto mais procurado foi <b>' + esc(servico(S[0].nome)) + '</b>, com ' + fmt(S[0].n) + ' de ' + fmt(r.leads) + ' contatos.');
     if (+r.clientes) f.push('<b>' + fmt(r.clientes) + (+r.clientes === 1 ? ' contato virou cliente' : ' contatos viraram clientes') + '</b> até agora.');
     var L = d.links || [], tot = L.reduce(function (s, l) { return s + (+l.cliques); }, 0);
-    if (L.length) f.push('O botão mais usado foi <b>' + esc(nome(L[0].alvo)) + '</b>, com ' + fmt(L[0].cliques) + ' cliques (' + pctTxt(+L[0].cliques, tot) + ' do total).');
+    if (parcial) f.push('As visitas à página são medidas desde ' + br(inicioMedicao(d)) + '. Antes dessa data, o painel tem os contatos e o Google Ads.');
+    if (L.length) f.push('O botão mais usado foi <b>' + esc(nome(L[0].alvo)) + '</b>, com ' + fmt(L[0].cliques) + (+L[0].cliques === 1 ? ' clique (' : ' cliques (') + pctTxt(+L[0].cliques, tot) + ' do total).');
     var O = d.origens || [], totO = O.reduce(function (s, o) { return s + (+o.visitantes); }, 0);
     if (O.length) f.push('A maior parte do público veio de <b>' + esc(O[0].origem) + '</b> (' + pctTxt(+O[0].visitantes, totO) + ').');
     var C = (d.cidades || []).filter(function (c) { return c.cidade !== 'Não identificada'; });
@@ -832,25 +841,44 @@
     return f;
   }
 
+  // ---------- números principais ----------
+  function itensContatos(d) {
+    var r = d.resumo || {}, a = d.anterior || {}, c = resumoAds(d);
+    var emAtend = (d.leadsStatus || []).reduce(function (s, x) { return s + (x.nome === 'atendimento' ? +x.n : 0); }, 0);
+    var porContato = function (t, n) { return +n && t.investimento ? t.investimento / n : 0; };
+    var custoAgora = c ? porContato(c.total, r.leads) : 0, custoAntes = c ? porContato(c.ant, a.leads) : 0;
+    return [
+      ['Contatos recebidos', fmt(r.leads), 'formulários enviados', variacao(r.leads, a.leads)],
+      ['Em atendimento', fmt(emAtend), 'conversas em andamento', null],
+      ['Viraram clientes', fmt(r.clientes), pctTxt(r.clientes, r.leads) + ' dos contatos', null],
+      ['Investimento por contato', custoAgora ? reais(custoAgora) : '—', 'Google Ads dividido por todos os contatos', custoAgora && custoAntes ? variacao(custoAgora, custoAntes, false, true) : null]
+    ];
+  }
+  function itensVisitas(d) {
+    var r = d.resumo || {}, a = d.anterior || {}, taxa = pct(r.visitas_enviaram, r.visitas), taxaA = pct(a.visitas_enviaram, a.visitas);
+    return [
+      ['Pessoas que acessaram', fmt(r.visitantes), 'visitantes únicos', variacao(r.visitantes, a.visitantes)],
+      ['Visitas', fmt(r.visitas), 'vezes que a página foi aberta', variacao(r.visitas, a.visitas)],
+      ['Taxa de conversão', taxa.toLocaleString('pt-BR') + '%', 'visitas que viraram contato', variacao(taxa, taxaA, true)],
+      ['Tempo médio na página', tempo(r.tempo_medio), 'por visita', variacao(r.tempo_medio, a.tempo_medio)]
+    ];
+  }
+
   // ---------- desenhar painel ----------
   function desenhar(d) {
     var r = d.resumo || {}, a = d.anterior || {};
-    var taxa = pct(r.visitas_enviaram, r.visitas), taxaA = pct(a.visitas_enviaram, a.visitas);
+    var temVisitas = +r.visitas > 0;
+    // Sem visitas medidas no período, os blocos que dependem delas somem em vez de aparecerem vazios.
+    document.querySelectorAll('#aba-desempenho .med').forEach(function (x) { x.classList.toggle('oculto', !temVisitas); });
     frasesAtuais = gerarFrases(d);
     $('#frases').innerHTML = frasesAtuais.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('');
 
-    $('#kpis').innerHTML =
-      kpi('Pessoas que acessaram', fmt(r.visitantes), 'visitantes únicos', variacao(r.visitantes, a.visitantes)) +
-      kpi('Contatos recebidos', fmt(r.leads), 'formulários enviados', variacao(r.leads, a.leads)) +
-      kpi('Pessoas que clicaram', fmt(r.pessoas_clicaram), 'abriram o formulário', variacao(r.pessoas_clicaram, a.pessoas_clicaram)) +
-      kpi('Taxa de conversão', taxa.toLocaleString('pt-BR') + '%', 'visitas que viraram contato', variacao(taxa, taxaA, true));
-    $('#kpis2').innerHTML =
-      kpi('Visitas', fmt(r.visitas), '', variacao(r.visitas, a.visitas)) +
-      kpi('Novas pessoas', fmt(r.novos), '', variacao(r.novos, a.novos)) +
-      kpi('Tempo médio na página', tempo(r.tempo_medio), '', variacao(r.tempo_medio, a.tempo_medio)) +
-      kpi('Cliques nos botões', fmt(r.cliques), '', variacao(r.cliques, a.cliques));
+    var desenhaKpi = function (i) { return kpi(i[0], i[1], i[2], i[3]); };
+    $('#kpis').innerHTML = itensContatos(d).map(desenhaKpi).join('');
+    $('#kpis2').innerHTML = temVisitas ? itensVisitas(d).map(desenhaKpi).join('') : '';
 
     var unidade = $('#agrupar').value;
+    $('#tit-serie').textContent = temVisitas ? 'Pessoas e contatos' : 'Contatos recebidos';
     $('#lbl-agrupar').textContent = '· por ' + { hora: 'hora', dia: 'dia', semana: 'semana', mes: 'mês', ano: 'ano' }[unidade];
     var chaves = gerarChaves(periodo.ini, periodo.fim, unidade);
     var mapa = {}; (d.serie || []).forEach(function (s) { mapa[chave(s.p, unidade)] = s; });
@@ -858,11 +886,12 @@
     var rot = chaves.map(function (k) { return rotulo(k, unidade); });
     grafico('g-serie', 'line', {
       labels: rot,
-      datasets: [
+      datasets: (!temVisitas ? [] : [
         { label: 'Pessoas que acessaram', data: chaves.map(function (k) { return +(mapa[k] || {}).visitantes || 0; }), borderColor: '#1d5fbf', backgroundColor: 'rgba(29,95,191,.08)', fill: true },
-        { label: 'Aberturas do formulário', data: chaves.map(function (k) { return +(mapa[k] || {}).cliques || 0; }), borderColor: '#f47230', backgroundColor: 'transparent', fill: false },
+        { label: 'Aberturas do formulário', data: chaves.map(function (k) { return +(mapa[k] || {}).cliques || 0; }), borderColor: '#f47230', backgroundColor: 'transparent', fill: false }
+      ]).concat([
         { label: 'Contatos recebidos', data: chaves.map(function (k) { return ml[k] || 0; }), borderColor: '#008a17', backgroundColor: 'transparent', fill: false }
-      ]
+      ])
     }, null, { notas: { marcas: marcasNotas(chaves, unidade) } });
     $('#notas').innerHTML = listaNotas(true);
 
@@ -875,17 +904,6 @@
     $('#t-leads-status').innerHTML = lista(contagem(d.leadsStatus, function (s) { return STATUS[s] || s; }), ['Situação', 'Contatos', '%'], 'Nenhum contato no período.');
 
     $('#cards-links').innerHTML = cartoesLinks(d, chaves, unidade);
-    var L = d.links || [], totL = L.reduce(function (s, l) { return s + (+l.cliques); }, 0);
-    $('#t-links').innerHTML = lista(L.map(function (l) {
-      return { nome: nome(l.alvo), valor: +l.cliques, cor: corLink(l.alvo), cols: [fmt(l.cliques), fmt(l.pessoas), pctTxt(+l.cliques, totL)] };
-    }), ['Botão', 'Cliques', 'Pessoas', '% do total'], 'Nenhum clique no período.');
-
-    var ms = {}; (d.linksSerie || []).forEach(function (s) { var k = chave(s.p, unidade) + '|' + parteDe(s.alvo); ms[k] = (ms[k] || 0) + (+s.cliques); });
-    grafico('g-links-serie', 'bar', {
-      labels: rot,
-      datasets: PARTES.map(function (p, i) { return { label: p[0], data: chaves.map(function (k) { return ms[k + '|' + i] || 0; }), backgroundColor: p[1], borderRadius: 3, borderSkipped: 'start' }; })
-    }, { scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EEF0F4' } } } });
-
     var O = d.origens || [], totO = O.reduce(function (s, o) { return s + (+o.visitantes); }, 0);
     $('#t-origens').innerHTML = lista(O.map(function (o) { return { nome: o.origem, valor: +o.visitantes, cols: [fmt(o.visitantes), pctTxt(+o.visitantes, totO), fmt(o.cliques)] }; }),
       ['Canal', 'Pessoas', '%', 'Cliques']);
@@ -894,15 +912,9 @@
       ['Cidade', 'Pessoas', '%']);
     var simples = function (arr) { var t = arr.reduce(function (s, x) { return s + (+x.visitantes); }, 0); return lista(arr.map(function (x) { return { nome: x.nome, valor: +x.visitantes, cols: [pctTxt(+x.visitantes, t)] }; }), ['', '%']); };
     $('#t-disp').innerHTML = simples(d.dispositivos || []);
-    $('#t-so').innerHTML = simples(d.sistemas || []);
-    $('#t-nav').innerHTML = simples(d.navegadores || []);
 
     $('#calor').innerHTML = mapaCalor(d.horas || [], true);
     $('#rolagem').innerHTML = funil(d.rolagem);
-
-    var ca = d.campanhas || [];
-    $('#b-campanhas').classList.toggle('oculto', !ca.length);
-    $('#t-campanhas').innerHTML = lista(ca.map(function (c) { return { nome: c.campanha, sec: c.fonte ? '· ' + c.fonte : '', valor: +c.visitantes, cols: [fmt(c.visitantes), fmt(c.cliques)] }; }), ['Campanha', 'Pessoas', 'Cliques']);
 
     $('#rodape').textContent = notaMetodo(d);
   }
@@ -1012,7 +1024,7 @@
 
   function montarRelatorio(d) {
     var r = d.resumo || {}, a = d.anterior || {};
-    var taxa = pct(r.visitas_enviaram, r.visitas), taxaA = pct(a.visitas_enviaram, a.visitas);
+    var temVisitas = +r.visitas > 0;
     var unidade = $('#agrupar').value, chaves = gerarChaves(periodo.ini, periodo.fim, unidade);
     var mapa = {}; (d.serie || []).forEach(function (s) { mapa[chave(s.p, unidade)] = s; });
     var ml = {}; (d.leadsSerie || []).forEach(function (s) { ml[chave(s.p, unidade)] = +s.n; });
@@ -1021,65 +1033,56 @@
     var C = (d.cidades || []).slice(0, 10), totC = (d.cidades || []).reduce(function (s, c) { return s + (+c.visitantes); }, 0);
     var simples = function (arr) { var t = arr.reduce(function (s, x) { return s + (+x.visitantes); }, 0); return lista(arr.map(function (x) { return { nome: x.nome, valor: +x.visitantes, cols: [pctTxt(+x.visitantes, t)] }; }), ['', '%']); };
     var hoje = new Date().toLocaleDateString('pt-BR');
-    var anuncios = relatorioAds(d), extra = anuncios ? 1 : 0; // a página do Google Ads só entra quando há números
-    var cab = function (titulo, n) {
-      return '<div class="r-cab"><div><span class="r-sec">' + titulo + '</span></div><span class="r-pag">' + n + '/' + (5 + extra) + '</span></div>';
+    var anuncios = relatorioAds(d);
+    var cab = function (titulo) {
+      return '<div class="r-cab"><div><span class="r-sec">' + titulo + '</span></div><span class="r-pag"></span></div>';
     };
     var pe = '<div class="r-pe">Relatório de desempenho · Dra. Josimara Lima · ' + textoPeriodo() + '</div>';
-    var k = function (rotulo, valor, va) { return '<div class="r-kpi"><div class="rot">' + rotulo + '</div><div class="val">' + valor + '</div><span class="pill ' + va.cls + '">' + va.txt + '</span></div>'; };
+    var k = function (i) { return '<div class="r-kpi"><div class="rot">' + i[0] + '</div><div class="val">' + i[1] + '</div><div class="r-det">' + i[2] + '</div>' + (i[3] ? '<span class="pill ' + i[3].cls + '">' + i[3].txt + '</span>' : '') + '</div>'; };
+    var metodo = '<div class="r-bloco r-metodo"><h3>Como os dados são medidos</h3><p>' + esc(notaMetodo(d)) + (temVisitas ? ' "Pessoas" conta cada navegador uma vez no período; "visitas" conta cada vez que a página foi aberta (uma nova visita começa após 30 minutos sem atividade). A taxa de conversão é o percentual de visitas em que o formulário foi enviado.' : '') + '</p></div>';
 
     var p1 = '<div class="r-pagina">' +
       '<div class="r-capa"><div class="r-logo"><img src="/painel-administrativo/logo.png" alt=""></div><div><div class="r-tit">Relatório de desempenho</div><div class="r-sub">Dra. Josimara Lima · josimaralimadv.com.br</div></div></div>' +
       '<div class="r-meta"><div><span>Período</span><b>' + textoPeriodo() + '</b></div><div><span>Comparação</span><b>' + textoComparacao() + '</b></div><div><span>Emitido em</span><b>' + hoje + '</b></div></div>' +
       '<div class="r-bloco"><h3>Resumo do período</h3><ul class="r-frases">' + frasesAtuais.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
       '<div class="r-kpis">' +
-        k('Pessoas que acessaram', fmt(r.visitantes), variacao(r.visitantes, a.visitantes)) +
-        k('Contatos recebidos', fmt(r.leads), variacao(r.leads, a.leads)) +
-        k('Pessoas que clicaram', fmt(r.pessoas_clicaram), variacao(r.pessoas_clicaram, a.pessoas_clicaram)) +
-        k('Taxa de conversão', taxa.toLocaleString('pt-BR') + '%', variacao(taxa, taxaA, true)) +
-        k('Visitas', fmt(r.visitas), variacao(r.visitas, a.visitas)) +
-        k('Novas pessoas', fmt(r.novos), variacao(r.novos, a.novos)) +
-        k('Tempo médio', tempo(r.tempo_medio), variacao(r.tempo_medio, a.tempo_medio)) +
-        k('Cliques nos botões', fmt(r.cliques), variacao(r.cliques, a.cliques)) +
+        itensContatos(d).concat(temVisitas ? itensVisitas(d) : []).map(k).join('') +
       '</div>' +
-      '<div class="r-bloco"><h3>Pessoas e contatos ao longo do período</h3><div class="r-leg"><span><i style="background:#1d5fbf"></i>Pessoas que acessaram</span><span><i style="background:#f47230"></i>Aberturas do formulário</span><span><i style="background:#008a17"></i>Contatos recebidos</span></div>' +
-        svgLinha(rot, [
+      '<div class="r-bloco"><h3>' + (temVisitas ? 'Pessoas e contatos' : 'Contatos') + ' ao longo do período</h3><div class="r-leg">' + (temVisitas ? '<span><i style="background:#1d5fbf"></i>Pessoas que acessaram</span><span><i style="background:#f47230"></i>Aberturas do formulário</span>' : '') + '<span><i style="background:#008a17"></i>Contatos recebidos</span></div>' +
+        svgLinha(rot, (!temVisitas ? [] : [
           { cor: '#1d5fbf', area: true, data: chaves.map(function (kk) { return +(mapa[kk] || {}).visitantes || 0; }) },
-          { cor: '#f47230', data: chaves.map(function (kk) { return +(mapa[kk] || {}).cliques || 0; }) },
+          { cor: '#f47230', data: chaves.map(function (kk) { return +(mapa[kk] || {}).cliques || 0; }) }
+        ]).concat([
           { cor: '#008a17', data: chaves.map(function (kk) { return ml[kk] || 0; }) }
-        ], 714, notas.length ? 250 : 300, marcasNotas(chaves, unidade)) +
+        ]), 714, notas.length ? 250 : 300, marcasNotas(chaves, unidade)) +
         (notas.length ? '<ul class="r-notas">' + listaNotas(false) + '</ul>' : '') + '</div>' + pe + '</div>';
 
-    var p2 = '<div class="r-pagina">' + cab('Contatos', 2) +
-      '<div class="r-bloco"><h3>Da visita ao contato</h3><p class="desc">Em que ponto as pessoas param antes de enviar o formulário.</p>' + lista(etapas(d), ['Etapa', 'Visitas', '%']) + '</div>' +
-      '<div class="r-bloco"><h3>Assunto dos contatos</h3><p class="desc">O que a pessoa marcou no formulário.</p>' + lista(contagem(d.leadsServico, servico), ['Assunto', 'Contatos', '%'], 'Nenhum contato no período.') + '</div>' +
-      '<div class="r-tres" style="grid-template-columns:1fr 1fr"><div class="r-bloco"><h3>De onde vieram os contatos</h3>' + lista(contagem(d.leadsOrigem.slice(0, 6), String), ['Canal', 'Contatos', '%'], 'Nenhum contato no período.') + '</div>' +
+    var p2 = '<div class="r-pagina">' + cab('Contatos') +
+      (temVisitas ? '<div class="r-bloco"><h3>Da visita ao contato</h3><p class="desc">Em que ponto as pessoas param antes de enviar o formulário.</p>' + lista(etapas(d), ['Etapa', 'Visitas', '%']) + '</div>' : '') +
+      '<div class="r-bloco"><h3>Assunto dos contatos</h3><p class="desc">O que a pessoa marcou no formulário.</p>' + lista(contagem(d.leadsServico.slice(0, 8), servico), ['Assunto', 'Contatos', '%'], 'Nenhum contato no período.') + '</div>' +
+      '<div class="r-tres" style="grid-template-columns:' + (temVisitas ? '1fr 1fr' : '1fr') + '">' + (temVisitas ? '<div class="r-bloco"><h3>De onde vieram os contatos</h3>' + lista(contagem(d.leadsOrigem.slice(0, 6), String), ['Canal', 'Contatos', '%'], 'Nenhum contato no período.') + '</div>' : '') +
       '<div class="r-bloco"><h3>Situação do atendimento</h3>' + lista(contagem(d.leadsStatus, function (s) { return STATUS[s] || s; }), ['Situação', 'Contatos', '%'], 'Nenhum contato no período.') + '</div></div>' +
-      pe + '</div>';
+      (temVisitas ? '' : metodo) + pe + '</div>';
 
-    var pAds = anuncios ? '<div class="r-pagina">' + cab('Google Ads', 3) + anuncios + pe + '</div>' : '';
+    var pAds = anuncios ? '<div class="r-pagina">' + cab('Google Ads') + anuncios + pe + '</div>' : '';
 
-    var pBot = '<div class="r-pagina">' + cab('Botões e origem', 3 + extra) +
+    var pBot = '<div class="r-pagina">' + cab('Botões e origem') +
       '<div class="r-bloco"><h3>Cliques em cada botão</h3><p class="desc">Vezes que cada botão abriu o formulário, pessoas diferentes, participação no total e variação em relação ao período anterior.</p>' +
         '<div class="links-grade">' + cartoesLinks(d, chaves, unidade) + '</div></div>' +
       '<div class="r-bloco"><h3>De onde vieram</h3><p class="desc">Canal que trouxe as pessoas até a página e quantos cliques elas deram nos botões.</p>' +
         lista(O.slice(0, 8).map(function (o) { return { nome: o.origem, valor: +o.visitantes, cols: [fmt(o.visitantes), pctTxt(+o.visitantes, totO), fmt(o.cliques)] }; }), ['Canal', 'Pessoas', '%', 'Cliques']) + '</div>' +
       pe + '</div>';
 
-    var p3 = '<div class="r-pagina">' + cab('Público', 4 + extra) +
-      '<div class="r-bloco"><h3>Cidades com mais acessos</h3><p class="desc">Localização aproximada pela rede de internet, sem identificar pessoas.</p>' +
+    var p3 = '<div class="r-pagina">' + cab('Público e comportamento') +
+      '<div class="r-tres" style="grid-template-columns:2fr 1fr"><div class="r-bloco"><h3>Cidades com mais acessos</h3><p class="desc">Localização aproximada pela rede de internet, sem identificar pessoas.</p>' +
         lista(C.map(function (c) { return { nome: c.cidade, sec: c.estado ? '· ' + c.estado : '', valor: +c.visitantes, cols: [fmt(c.visitantes), pctTxt(+c.visitantes, totC)] }; }), ['Cidade', 'Pessoas', '%']) + '</div>' +
-      '<div class="r-tres"><div class="r-bloco"><h3>Aparelho</h3>' + simples(d.dispositivos || []) + '</div><div class="r-bloco"><h3>Sistema</h3>' + simples(d.sistemas || []) + '</div><div class="r-bloco"><h3>Navegador ou app</h3>' + simples((d.navegadores || []).slice(0, 5)) + '</div></div>' +
-      pe + '</div>';
-
-    var p4 = '<div class="r-pagina">' + cab('Comportamento', 5 + extra) +
+      '<div class="r-bloco"><h3>Aparelho</h3>' + simples(d.dispositivos || []) + '</div></div>' +
       '<div class="r-bloco"><h3>Dias e horários de maior acesso</h3><p class="desc">Quanto mais forte o azul, mais pessoas abriram a página naquele dia e hora.</p>' + mapaCalor(d.horas || []) + '</div>' +
-      '<div class="r-bloco"><h3>Até onde rolaram a página</h3>' + funil(d.rolagem) + '</div>' +
-      ((d.campanhas || []).length ? '<div class="r-bloco"><h3>Campanhas (links com UTM)</h3>' + lista(d.campanhas.map(function (c) { return { nome: c.campanha, sec: c.fonte ? '· ' + c.fonte : '', valor: +c.visitantes, cols: [fmt(c.visitantes), fmt(c.cliques)] }; }), ['Campanha', 'Pessoas', 'Cliques']) + '</div>' : '') +
-      '<div class="r-bloco r-metodo"><h3>Como os dados são medidos</h3><p>' + esc(notaMetodo(d)) + ' "Pessoas" conta cada navegador uma vez no período; "visitas" conta cada vez que a página foi aberta (uma nova visita começa após 30 minutos sem atividade). A taxa de conversão é o percentual de visitas em que o formulário foi enviado.</p></div>' +
-      pe + '</div>';
+      '<div class="r-bloco"><h3>Até onde rolaram a página</h3>' + funil(d.rolagem) + '</div>' + metodo + pe + '</div>';
 
-    return '<div id="r-doc">' + p1 + p2 + pAds + pBot + p3 + p4 + '</div>';
+    // As páginas de visitas só entram quando houve medição no período.
+    var paginas = [p1, p2, pAds].concat(temVisitas ? [pBot, p3] : []).filter(Boolean);
+    return '<div id="r-doc">' + paginas.map(function (p, i) { return p.replace('<span class="r-pag"></span>', '<span class="r-pag">' + (i + 1) + '/' + paginas.length + '</span>'); }).join('') + '</div>';
   }
 
   var CSS_RELATORIO = '' +
