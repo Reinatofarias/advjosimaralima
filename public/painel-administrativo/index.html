@@ -329,7 +329,7 @@
           <div class="corpo tabela-larga" id="t-ads-termos"></div>
         </div>
         <div class="pilha">
-          <div class="cartao oculto" data-bloco="t-ads-palavras"><h3>Palavras da campanha</h3><p class="desc">As palavras que a campanha compra. A nota de qualidade vai de 1 a 10 e é dada pelo Google.</p><div class="corpo tabela-larga" id="t-ads-palavras"></div></div>
+          <div class="cartao oculto" data-bloco="t-ads-palavras"><h3>Palavras da campanha</h3><p class="desc">Lista lida da conta do Google Ads: muda sozinha quando uma palavra entra, é pausada ou sai. A nota de qualidade vai de 1 a 10 e é dada pelo Google.</p><div class="corpo tabela-larga" id="t-ads-palavras"></div></div>
           <div class="cartao oculto" data-bloco="t-ads-parcela"><h3>Presença nas buscas</h3><p class="desc">De todas as buscas em que o anúncio poderia aparecer, em quantas apareceu e por que ficou de fora.</p><div class="corpo" id="t-ads-parcela"></div></div>
           <div class="cartao oculto" data-bloco="t-ads-cidades"><h3>Cidades de quem clicou</h3><p class="desc">Onde a pessoa estava quando clicou no anúncio.</p><div class="corpo tabela-larga" id="t-ads-cidades"></div></div>
           <div class="cartao oculto" data-bloco="t-ads-anuncios"><h3>Resultado de cada anúncio</h3><p class="desc">Identificado pelos dois primeiros títulos.</p><div class="corpo tabela-larga" id="t-ads-anuncios"></div></div>
@@ -755,10 +755,15 @@
   }
   function tabelaDetalhe(linhas, cab) { return linhas.length ? tabelaAds(linhas, cab) : ''; }
   function tabelaPalavras(limite) {
-    var nota = {}; ((ads && ads.detalhe && ads.detalhe.qualidade) || []).forEach(function (q) { nota[q[0]] = Math.max(nota[q[0]] || 0, q[1]); });
-    var P = detalheAds('palavra', null, limite);
+    // o que existe hoje na conta: a mesma palavra pode ter mais de uma correspondência
+    var nota = {}, ativa = {}, tem = {}, Q = (ads && ads.detalhe && ads.detalhe.qualidade) || [];
+    Q.forEach(function (q) { nota[q[0]] = Math.max(nota[q[0]] || 0, q[1]); ativa[q[0]] = ativa[q[0]] || Boolean(q[2]); });
+    var P = detalheAds('palavra', null, 1000);
+    P.forEach(function (l) { tem[l.nome] = 1; });
+    if (periodo.fim > d0(new Date())) Object.keys(ativa).forEach(function (n) { if (ativa[n] && !tem[n]) P.push({ nome: n, investimento: 0, impressoes: 0, cliques: 0, conversoes: 0, nova: 1 }); });
+    P = P.slice(0, limite);
     return !P.length ? '' : lista(P.map(function (l) {
-      return { nome: l.nome, valor: l.cliques, cols: [nota[l.nome] || '—', fmt(l.cliques), custo(l.investimento, l.cliques), dec1(l.conversoes), custo(l.investimento, l.conversoes), reais(l.investimento)] };
+      return { nome: l.nome, sec: !Q.length || (ativa[l.nome] && !l.nova) ? '' : l.nova ? '· ativa, ainda sem exibição no período' : l.nome in ativa ? '· pausada' : '· removida', valor: l.cliques, cols: [nota[l.nome] || '—', fmt(l.cliques), custo(l.investimento, l.cliques), dec1(l.conversoes), custo(l.investimento, l.conversoes), reais(l.investimento)] };
     }), ['Palavra', 'Nota', 'Cliques', 'Custo por clique', 'Conversões', 'Custo por conversão', 'Investido']);
   }
   function tabelaCurta(linhas, cab) {
@@ -816,7 +821,7 @@
     $('#t-ads-camp').innerHTML = tabelaAds(c.campanhas, 'Campanha', 'Sem detalhe por campanha neste período.');
     $('#ads-termos-desc').textContent = textoTermos();
     $('#t-ads-termos').innerHTML = tabelaAds(termosAds(15), 'Pesquisa', 'Nenhuma pesquisa registrada ainda.');
-    bloco('t-ads-palavras', tabelaPalavras(20));
+    bloco('t-ads-palavras', tabelaPalavras(40));
     bloco('t-ads-parcela', tabelaParcela());
     bloco('t-ads-cidades', tabelaDetalhe(detalheAds('cidade', null, 15), 'Cidade'));
     bloco('t-ads-anuncios', tabelaAnuncios());
@@ -1451,6 +1456,14 @@
     bloco(['Período', 'Pessoas', 'Visualizações', 'Cliques'], d.serie.map(function (s) { return [chave(s.p, u), s.visitantes, s.visualizacoes, s.cliques]; }));
     baixarCsv(L, 'Dados Dra Josimara ');
   });
+
+  // painel aberto se atualiza sozinho a cada 10 minutos, menos na aba Contatos, para não atrapalhar quem está digitando
+  setInterval(function () {
+    var foco = document.activeElement;
+    if (document.hidden || $('#painel').classList.contains('oculto') || $('#aba-desempenho').classList.contains('oculto') || document.getElementById('r-doc') || (foco && /^(INPUT|SELECT)$/.test(foco.tagName))) return;
+    if (ads) ads.lido = 0;
+    carregar();
+  }, 6e5);
 
   // já logado? abre direto
   fetch('/api/painel/dados?ini=' + new Date(Date.now() - 864e5).toISOString() + '&fim=' + new Date().toISOString(), { credentials: 'same-origin' })
