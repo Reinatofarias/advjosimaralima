@@ -3,6 +3,8 @@ import { randomUUID } from 'crypto';
 import { sanitizeString, normalizePhone, isValidPhoneBR } from '@/lib/leads/validation';
 import { SERVICE_OPTIONS } from '@/config/services';
 import { SITE_CONFIG } from '@/config/site';
+import { waitUntil } from '@vercel/functions';
+import { guardarLead } from '@/lib/painel/leads';
 
 // Rate limiter in-memory simples (IP -> { count, resetAt })
 const ipLimiter = new Map<string, { count: number; resetAt: number }>();
@@ -159,6 +161,7 @@ export async function POST(request: NextRequest) {
           console.error(
             `[Webhook Make Error] Status: ${webhookResponse.status} - ${webhookResponse.statusText}`
           );
+          waitUntil(guardarLead(leadPayload, false));
 
           return NextResponse.json(
             { success: false, error: 'Não foi possível registrar seus dados no atendimento. Tente novamente.' },
@@ -166,6 +169,7 @@ export async function POST(request: NextRequest) {
           );
         }
 
+        waitUntil(guardarLead(leadPayload, true));
         console.log('[Webhook Make Success]', {
           lead_id: leadId,
           status: webhookResponse.status,
@@ -173,6 +177,7 @@ export async function POST(request: NextRequest) {
         });
       } catch (webhookErr) {
         console.error('[Webhook Make Exception]', webhookErr);
+        waitUntil(guardarLead(leadPayload, false));
 
         return NextResponse.json(
           { success: false, error: 'Não foi possível conectar ao atendimento. Tente novamente.' },

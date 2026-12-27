@@ -15,6 +15,8 @@ export function pushDataLayer(data: TrackingEvent): void {
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ ...data });
+  // Aviso para a medição do painel (components/analytics/Medicao)
+  window.dispatchEvent(new CustomEvent('jl:evento', { detail: data }));
 
   if (process.env.NODE_ENV === 'development') {
     // Log amigável para debug local em console

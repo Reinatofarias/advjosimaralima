@@ -22,7 +22,7 @@ export default function PoliticaPrivacidade() {
 
           <article className={styles.article}>
             <h1 className={styles.title}>Política de Privacidade e Tratamento de Dados (LGPD)</h1>
-            <p className={styles.updated}>Última atualização: Setembro de 2026</p>
+            <p className={styles.updated}>Última atualização: Dezembro de 2026</p>
 
             <section className={styles.section}>
               <h2>1. Identificação do Controlador de Dados</h2>
@@ -56,7 +56,7 @@ export default function PoliticaPrivacidade() {
             <section className={styles.section}>
               <h2>4. Armazenamento e Compartilhamento</h2>
               <p>
-                Os dados fornecidos são armazenados em planilha operacional protegida (Google Sheets) via automação de integração (Make) para registro da lista de atendimentos e controle de retorno.
+                Os dados fornecidos são armazenados em planilha operacional protegida (Google Sheets) via automação de integração (Make) e em painel administrativo de acesso restrito por senha, em banco de dados na nuvem (Neon), para registro da lista de atendimentos e controle de retorno.
               </p>
               <p>
                 <strong>Garantia de Não Comercialização:</strong> Seus dados jamais serão vendidos, alugados, cedidos ou compartilhados com terceiros para finalidades de marketing ou publicidade.
@@ -67,6 +67,9 @@ export default function PoliticaPrivacidade() {
               <h2>5. Tecnologias de Métricas e Anúncios</h2>
               <p>
                 Utilizamos ferramentas de análise de tráfego (Google Tag Manager e Google Analytics) para mensurar o desempenho de nossos anúncios no Google Ads. <strong>Nenhum dado pessoal identificável (nome ou telefone) é enviado às plataformas de anúncios ou analíticas.</strong> Apenas identificadores pseudônimos e anônimos são utilizados para fins estatísticos.
+              </p>
+              <p>
+                O site também tem uma medição própria, sem cookies, que registra visitas, cliques nos botões, tempo e rolagem da página, tipo de aparelho, origem do acesso e cidade aproximada. Ela usa um identificador aleatório guardado no navegador, não registra o endereço IP nem é associada ao seu nome ou telefone, e os registros são apagados após 13 meses.
               </p>
             </section>
 
