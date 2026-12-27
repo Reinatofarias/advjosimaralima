@@ -82,7 +82,8 @@ export const GET = protegida(async (req) => {
        FROM leads WHERE ${WL} GROUP BY 1 ORDER BY 2 DESC LIMIT 15`, L),
     leadsPor('status'), leadsPor('origem', 'AND NOT importado'), leadsPor('cta_origin', 'AND NOT importado'),
     leadsPor('motivo', "AND status='perdido' AND motivo IS NOT NULL"),
-    q(`SELECT substring(telefone FROM 3 FOR 2) AS ddd, count(*) AS n, count(*) FILTER (WHERE status='cliente') AS clientes
+    // quem digitou +55 teve o número cortado pela máscara do formulário (5555 + DDD + 9...): o DDD certo vem depois
+    q(`SELECT coalesce(substring(telefone FROM '^5555(?!9[6-9])([1-9][1-9])9[0-9]{6}$'), substring(telefone FROM 3 FOR 2)) AS ddd, count(*) AS n, count(*) FILTER (WHERE status='cliente') AS clientes
        FROM leads WHERE ${WL} AND telefone ~ '^55[1-9][0-9]{9,10}$' GROUP BY 1`, L),
     q(`SELECT extract(dow FROM ts AT TIME ZONE '${TZ}')::int AS dia, extract(hour FROM ts AT TIME ZONE '${TZ}')::int AS hora, count(*)::int AS n
        FROM leads WHERE ${WL} GROUP BY 1, 2`, L),

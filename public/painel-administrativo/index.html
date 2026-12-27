@@ -856,7 +856,12 @@
   var SERVICOS = { salario_maternidade: 'Salário-maternidade', beneficio_negado: 'O INSS negou o pedido', gravidez_risco: 'Afastamento por gravidez de risco', bpc_loas: 'BPC para filho com deficiência', pensao_morte: 'Pensão por morte', aposentadoria_rural: 'Aposentadoria rural da mulher', outro: 'Outro assunto no INSS' };
   var servico = function (s) { return SERVICOS[s] || s; };
   $('#l-status').innerHTML = '<option value="">Todas as situações</option>' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '">' + STATUS[s] + '</option>'; }).join('');
-  function fone(t) { var m = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(t); return m ? '(' + m[1] + ') ' + m[2] + '-' + m[3] : t; }
+  // +55 digitado no formulário: sobrou o 55 repetido e faltaram os dois últimos dígitos (96 a 99 pode ser celular do DDD 55 de verdade)
+  function cortado(t) { return /^5555(?!9[6-9])[1-9][1-9]9\d{6}$/.test(t); }
+  function fone(t) {
+    if (cortado(t)) return '(' + t.slice(4, 6) + ') ' + t.slice(6, 11) + '-' + t.slice(11) + '??';
+    var m = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(t); return m ? '(' + m[1] + ') ' + m[2] + '-' + m[3] : t;
+  }
   // honorários de quem virou cliente e motivo de quem não fechou
   function extraSituacao(l) {
     if (l.status === 'cliente') return '<input class="extra" type="text" inputmode="decimal" data-campo="valor" value="' + (l.valor == null ? '' : l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })) + '" placeholder="Honorários (R$)" aria-label="Honorários de ' + esc(l.nome) + '">';
@@ -882,7 +887,7 @@
     $('#t-leads').innerHTML = !v.length ? '<div class="vazio">' + (leads.length ? 'Nenhum contato com esse filtro.' : 'Nenhum contato neste período.') + '</div>' :
       '<table class="lista leads"><thead><tr><th>Quando</th><th>Contato</th><th>Assunto</th><th>De onde veio</th><th>Situação</th><th>Observação</th><th></th></tr></thead><tbody>' + v.map(function (l) {
         return '<tr data-id="' + l.id + '"><td class="num">' + new Date(l.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</td>' +
-          '<td><span class="nome">' + esc(l.nome) + '</span><br><a href="https://wa.me/' + esc(l.telefone) + '" target="_blank" rel="noopener noreferrer">' + esc(fone(l.telefone)) + '</a>' + (l.na_planilha ? '' : '<br><span class="alerta">não chegou à planilha</span>') + '</td>' +
+          '<td><span class="nome">' + esc(l.nome) + '</span><br>' + (cortado(l.telefone) ? esc(fone(l.telefone)) + '<br><span class="alerta">faltam os 2 últimos dígitos</span>' : '<a href="https://wa.me/' + esc(l.telefone) + '" target="_blank" rel="noopener noreferrer">' + esc(fone(l.telefone)) + '</a>') + (l.na_planilha ? '' : '<br><span class="alerta">não chegou à planilha</span>') + '</td>' +
           '<td>' + esc(servico(l.servico)) + (l.perfil ? '<br><span class="sec">' + esc(l.perfil) + '</span>' : '') + '</td>' +
           '<td>' + (l.importado ? 'Planilha<br><span class="sec">origem não registrada' : esc(l.origem) + [l.utm_campaign && 'Campanha: ' + nomeCampanha(l.utm_campaign), l.utm_term && 'Palavra: ' + l.utm_term, 'Botão: ' + nome(l.cta_origin)].filter(Boolean).map(function (x) { return '<br><span class="sec">' + esc(x) + '</span>'; }).join('') + '<span>') + '</span></td>' +
           '<td><select data-campo="status" class="st-' + l.status + '" aria-label="Situação de ' + esc(l.nome) + '">' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + STATUS[s] + '</option>'; }).join('') + '</select>' + extraSituacao(l) + '</td>' +
