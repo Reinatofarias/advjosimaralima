@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
-import { sanitizeString, normalizePhone, isValidPhoneBR } from '@/lib/leads/validation';
+import { sanitizeString, normalizePhone, phoneErrorBR } from '@/lib/leads/validation';
 import { SERVICE_OPTIONS } from '@/config/services';
 import { SITE_CONFIG } from '@/config/site';
 import { waitUntil } from '@vercel/functions';
@@ -72,8 +72,9 @@ export async function POST(request: NextRequest) {
       errors.nome = 'Por favor, informe seu nome.';
     }
 
-    if (!isValidPhoneBR(telefoneRaw)) {
-      errors.telefone = 'Informe um número de WhatsApp válido com DDD.';
+    const phoneError = phoneErrorBR(telefoneRaw);
+    if (phoneError) {
+      errors.telefone = phoneError;
     }
 
     const serviceMatch = SERVICE_OPTIONS.find((opt) => opt.value === servico);

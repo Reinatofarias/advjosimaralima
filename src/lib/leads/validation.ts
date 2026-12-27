@@ -50,28 +50,32 @@ export function normalizePhone(value: string): string {
   return digits;
 }
 
+// DDDs que existem no Brasil
+const DDDS = new Set(
+  '11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ')
+);
+
 /**
- * Valida se é um telefone brasileiro válido (10 ou 11 dígitos com DDD entre 11 e 99)
+ * Diz o que está errado no telefone, ou null se estiver correto.
+ * Aceita celular (DDD + 9 + 8 dígitos) e fixo (DDD + 8 dígitos começando de 2 a 5, usado no WhatsApp Business).
  */
-export function isValidPhoneBR(value: string): boolean {
+export function phoneErrorBR(value: string): string | null {
   const digits = value.replace(/\D/g, '');
-  const cleanDigits = digits.startsWith('55') && digits.length >= 12 ? digits.slice(2) : digits;
+  const clean = digits.startsWith('55') && digits.length >= 12 ? digits.slice(2) : digits;
 
-  if (cleanDigits.length !== 10 && cleanDigits.length !== 11) {
-    return false;
-  }
+  if (!clean) return 'Informe um número de WhatsApp válido com DDD.';
+  if (clean.length >= 2 && !DDDS.has(clean.slice(0, 2))) return 'Este DDD não existe. Confira o número.';
+  if (clean.length < 10) return 'O número está incompleto. Informe o DDD e todos os dígitos.';
+  if (clean.length > 11) return 'O número tem dígitos a mais. Confira, por favor.';
 
-  const ddd = parseInt(cleanDigits.slice(0, 2), 10);
-  if (ddd < 11 || ddd > 99) {
-    return false;
-  }
+  const number = clean.slice(2);
+  if (clean.length === 10 && !/^[2-5]/.test(number)) return 'Falta um dígito. O celular tem 9 números depois do DDD.';
+  if (clean.length === 11 && !number.startsWith('9')) return 'Confira o número. O celular começa com 9 depois do DDD.';
 
-  // Impede sequências repetidas óbvias (ex: 00000000000, 99999999999)
-  if (/^(\d)\1+$/.test(cleanDigits)) {
-    return false;
-  }
+  // Números inventados: 99999-9999, 91234-5678
+  if (/(\d)\1{7}$/.test(number) || number.endsWith('12345678')) return 'Confira o número. Precisamos dele para falar com você.';
 
-  return true;
+  return null;
 }
 
 export interface FormValidationResult {
@@ -97,8 +101,9 @@ export function validateLeadForm(data: {
     errors.nome = 'O nome não deve ultrapassar 100 caracteres.';
   }
 
-  if (!data.telefone || !isValidPhoneBR(data.telefone)) {
-    errors.telefone = 'Informe um número de WhatsApp válido com DDD.';
+  const phoneError = phoneErrorBR(data.telefone || '');
+  if (phoneError) {
+    errors.telefone = phoneError;
   }
 
   const validServiceValues = SERVICE_OPTIONS.map((opt) => opt.value as string);
