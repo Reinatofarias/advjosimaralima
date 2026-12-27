@@ -46,11 +46,11 @@ export async function POST(req: NextRequest) {
       const ref = corta(e.ref, 120), fonte = corta(e.us, 60), meio = corta(e.um, 60);
       await pool.query(
         `INSERT INTO eventos (tipo, alvo, valor, visitante, sessao, novo, pagina, origem, ref_host, utm_source, utm_medium,
-           utm_campaign, utm_content, dispositivo, so, navegador, pais, estado, cidade, interno)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)`,
+           utm_campaign, utm_content, dispositivo, so, navegador, pais, estado, cidade, interno, utm_term)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)`,
         [e.tipo, corta(e.alvo, 60), valor, corta(e.v, 40), corta(e.s, 40), e.novo === true, corta(e.p, 120),
           origemDe({ anuncio: e.ads === true, utm_source: fonte, utm_medium: meio, ref_host: ref, app: u.app }),
-          ref, fonte, meio, corta(e.uc, 100), corta(e.ux, 100), u.dispositivo, u.so, u.navegador, ...geo, previa || e.interno === true]);
+          ref, fonte, meio, corta(e.uc, 100), corta(e.ux, 100), u.dispositivo, u.so, u.navegador, ...geo, previa || e.interno === true, corta(e.ut, 100)]);
     }
   } catch (e) {
     console.error('[t] falha ao gravar evento', (e as Error).message);

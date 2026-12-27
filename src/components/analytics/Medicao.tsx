@@ -33,7 +33,7 @@ export const Medicao: React.FC = () => {
     const base = {
       ...identificar(), p: location.pathname, ref: ref === location.hostname ? '' : ref,
       ads: ['gclid', 'gbraid', 'wbraid'].some((k) => qs.has(k)),
-      us: qs.get('utm_source') ?? '', um: qs.get('utm_medium') ?? '', uc: qs.get('utm_campaign') ?? '', ux: qs.get('utm_content') ?? '',
+      us: qs.get('utm_source') ?? '', um: qs.get('utm_medium') ?? '', uc: qs.get('utm_campaign') ?? '', ux: qs.get('utm_content') ?? '', ut: qs.get('utm_term') ?? '',
     };
     const enviar = (eventos: { tipo: string; alvo?: string; valor?: number }[]) => {
       const corpo = JSON.stringify({ e: eventos.map((e) => ({ ...base, ...e })) });

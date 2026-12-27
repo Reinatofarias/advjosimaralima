@@ -60,6 +60,12 @@ const TABELAS = `
   -- contatos trazidos da planilha: da_planilha guarda a situação e a observação da última importação
   ALTER TABLE leads ADD COLUMN IF NOT EXISTS importado boolean NOT NULL DEFAULT false;
   ALTER TABLE leads ADD COLUMN IF NOT EXISTS da_planilha text;
+  -- honorários de quem virou cliente, motivo de quem não fechou e quando o contato saiu de "novo"
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS valor numeric(12,2);
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS motivo text;
+  ALTER TABLE leads ADD COLUMN IF NOT EXISTS respondido_em timestamptz;
+  -- palavra do Google Ads que trouxe a visita (vem no link do anúncio)
+  ALTER TABLE eventos ADD COLUMN IF NOT EXISTS utm_term text;
 
   CREATE TABLE IF NOT EXISTS anotacoes (
     id     bigserial PRIMARY KEY,

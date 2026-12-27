@@ -162,6 +162,9 @@
   .notas .x{margin-left:auto;border:0;background:none;color:var(--texto-3);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:6px}
   .notas .x:hover{color:var(--desce);background:var(--desce-bg)}
 
+  #ads-kpis .val{font-size:26px}
+  .pilha{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  .leads .extra{margin-top:6px}
   .fonte{font-weight:500;text-transform:none;letter-spacing:0;color:var(--texto-3);font-size:12px;margin-left:8px}
   #importar textarea{display:block;width:100%;margin:10px 0;border:1px solid #D1D5DB;border-radius:8px;padding:10px;font:12px/1.4 monospace;resize:vertical}
   .leads{min-width:1040px!important}
@@ -198,6 +201,7 @@
     .calor .c{height:18px}
   }
   @media (max-width:560px){
+    .cartao .corpo:not(.graf){overflow-x:auto}
     .topo-in,.filtros-in,main{padding-left:16px;padding-right:16px}
     .acoes .btn.sec span{display:none}
     .pill small{display:none}
@@ -286,6 +290,7 @@
     <section class="secao">
       <h2>Visão geral <span class="fonte">Fonte: formulário do site, planilha e Google Ads</span></h2>
       <div class="kpis" id="kpis"></div>
+      <div class="kpis menor" id="kpis-negocio" style="margin-top:12px"></div>
       <div class="kpis menor med" id="kpis2"></div>
     </section>
 
@@ -323,6 +328,19 @@
           <p class="desc" id="ads-termos-desc"></p>
           <div class="corpo tabela-larga" id="t-ads-termos"></div>
         </div>
+        <div class="pilha">
+          <div class="cartao oculto" data-bloco="t-ads-palavras"><h3>Palavras da campanha</h3><p class="desc">As palavras que a campanha compra. A nota de qualidade vai de 1 a 10 e é dada pelo Google.</p><div class="corpo tabela-larga" id="t-ads-palavras"></div></div>
+          <div class="cartao oculto" data-bloco="t-ads-parcela"><h3>Presença nas buscas</h3><p class="desc">De todas as buscas em que o anúncio poderia aparecer, em quantas apareceu e por que ficou de fora.</p><div class="corpo" id="t-ads-parcela"></div></div>
+          <div class="cartao oculto" data-bloco="t-ads-cidades"><h3>Cidades de quem clicou</h3><p class="desc">Onde a pessoa estava quando clicou no anúncio.</p><div class="corpo tabela-larga" id="t-ads-cidades"></div></div>
+          <div class="cartao oculto" data-bloco="t-ads-anuncios"><h3>Resultado de cada anúncio</h3><p class="desc">Identificado pelos dois primeiros títulos.</p><div class="corpo tabela-larga" id="t-ads-anuncios"></div></div>
+          <div class="grade">
+            <div class="cartao oculto" data-bloco="t-ads-semana"><h3>Dia da semana</h3><p class="desc">Cliques e conversões em cada dia.</p><div class="corpo" id="t-ads-semana"></div></div>
+            <div class="cartao oculto" data-bloco="t-ads-acoes"><h3>Tipo de conversão</h3><p class="desc">O que o Google Ads contou como conversão.</p><div class="corpo" id="t-ads-acoes"></div></div>
+            <div class="cartao oculto" data-bloco="t-ads-aparelho"><h3>Aparelho de quem clicou</h3><p class="desc">Celular, computador ou tablet.</p><div class="corpo" id="t-ads-aparelho"></div></div>
+            <div class="cartao oculto" data-bloco="t-ads-idade"><h3>Idade de quem clicou</h3><p class="desc">Faixa estimada pelo Google.</p><div class="corpo" id="t-ads-idade"></div></div>
+          </div>
+          <div class="cartao oculto" data-bloco="t-ads-horas"><h3>Dias e horários dos cliques no anúncio</h3><p class="desc">Quanto mais forte o azul, mais cliques.</p><div class="corpo" id="t-ads-horas"></div></div>
+        </div>
       </div>
       <p class="rodape" id="ads-atualizado" style="margin-top:10px"></p>
     </section>
@@ -332,13 +350,33 @@
       <div class="grade">
         <div class="cartao">
           <h3>Assunto dos contatos</h3>
-          <p class="desc">O que a pessoa marcou no formulário.</p>
+          <p class="desc">O que a pessoa marcou no formulário e quantos viraram clientes.</p>
           <div class="corpo" id="t-assuntos"></div>
         </div>
         <div class="cartao">
           <h3>Situação do atendimento</h3>
           <p class="desc">Em que pé está cada contato, conforme a aba Contatos.</p>
           <div class="corpo" id="t-leads-status"></div>
+        </div>
+      </div>
+      <div class="grade" style="margin-top:12px">
+        <div class="cartao">
+          <h3>Dias e horários em que os contatos chegam</h3>
+          <p class="desc">Quanto mais forte o azul, mais formulários enviados. Bom para organizar o atendimento.</p>
+          <div class="corpo" id="calor-contatos"></div>
+        </div>
+        <div class="cartao">
+          <h3>Estado dos contatos</h3>
+          <p class="desc">Pelo DDD do telefone, que pode ser diferente de onde a pessoa mora.</p>
+          <div class="corpo" id="t-estados"></div>
+        </div>
+      </div>
+      <div class="pilha">
+        <div class="cartao oculto" data-bloco="t-motivos"><h3>Por que não fecharam</h3><p class="desc">Motivo marcado na aba Contatos.</p><div class="corpo" id="t-motivos"></div></div>
+        <div class="cartao">
+          <h3>Mês a mês</h3>
+          <p class="desc">Todo o histórico, sem depender do período escolhido. O cliente conta no mês em que o contato chegou.</p>
+          <div class="corpo tabela-larga" id="t-meses"></div>
         </div>
       </div>
       <div class="grade tres med" style="margin-top:12px">
@@ -351,6 +389,11 @@
     <section class="secao med">
       <h2>Cliques em cada botão da página <span class="fonte">Fonte: medição da página</span></h2>
       <div class="links-grade" id="cards-links"></div>
+    </section>
+
+    <section class="secao oculto" data-bloco="t-palavras">
+      <h2>Palavras que trouxeram visitas <span class="fonte">Fonte: link do anúncio e medição da página</span></h2>
+      <div class="cartao"><p class="desc">Palavra do Google Ads que trouxe cada visita e quantas enviaram o formulário.</p><div class="corpo" id="t-palavras"></div></div>
     </section>
 
     <section class="secao med">
@@ -562,6 +605,10 @@
   }
   function tempo(s) { s = +s || 0; var m = Math.floor(s / 60); return m ? m + 'min ' + String(s % 60).padStart(2, '0') + 's' : s + 's'; }
 
+  // mostra o cartão só quando há o que mostrar
+  function bloco(id, html) { $('#' + id).innerHTML = html || ''; document.querySelector('[data-bloco="' + id + '"]').classList.toggle('oculto', !html); }
+  function duracao(s) { var m = Math.max(1, Math.round(s / 60)); return m < 60 ? m + ' min' : m < 2880 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') + 'min' : '') : Math.round(m / 1440) + ' dias'; }
+
   // lista com barra: linhas [{nome, valor, extra:[...], cor}]
   function lista(linhas, cab, vazio) {
     if (!linhas.length) return '<div class="vazio">' + (vazio || 'Sem dados no período.') + '</div>';
@@ -686,10 +733,72 @@
       return { nome: l.nome, valor: l.cliques, cols: [fmt(l.cliques), custo(l.investimento, l.cliques), dec1(l.conversoes), custo(l.investimento, l.conversoes), reais(l.investimento)] };
     }), [cab, 'Cliques', 'Custo por clique', 'Conversões', 'Custo por conversão', 'Investido'], vazio);
   }
-  function termosAds(n) { return ((ads && ads.termos) || []).slice(0, n).map(function (t) { return { nome: t.termo, investimento: t.investimento, cliques: t.cliques, conversoes: t.conversoes }; }); }
+  function termosAds(n) { if (linhasDetalhe('termo').length) return detalheAds('termo', null, n); return ((ads && ads.termos) || []).slice(0, n).map(function (t) { return { nome: t.termo, investimento: t.investimento, cliques: t.cliques, conversoes: t.conversoes }; }); }
   function textoTermos() {
+    if (linhasDetalhe('termo').length) return 'O que a pessoa digitou no Google antes de clicar, no período. O Google esconde parte das pesquisas raras, por isso a soma fica menor que o total.';
     return ads && ads.termosPeriodo ? 'De ' + diaBr(ads.termosPeriodo.de) + ' a ' + diaBr(ads.termosPeriodo.ate) + ' (última leitura; não muda com o período escolhido acima).' : '';
   }
+  // detalhe enviado mês a mês pelo script: [dia, nome, investimento, impressões, cliques, conversões]
+  var APARELHO = { MOBILE: 'Celular', DESKTOP: 'Computador', TABLET: 'Tablet', CONNECTED_TV: 'TV' };
+  var IDADE = { AGE_RANGE_18_24: '18 a 24 anos', AGE_RANGE_25_34: '25 a 34 anos', AGE_RANGE_35_44: '35 a 44 anos', AGE_RANGE_45_54: '45 a 54 anos', AGE_RANGE_55_64: '55 a 64 anos', AGE_RANGE_65_UP: '65 anos ou mais', AGE_RANGE_UNDETERMINED: 'Não identificada' };
+  function linhasDetalhe(b) {
+    var a = isoDia(periodo.ini), z = isoDia(addD(periodo.fim, -1));
+    return ((ads && ads.detalhe && ads.detalhe[b]) || []).filter(function (l) { return l[0] >= a && l[0] <= z; });
+  }
+  function detalheAds(b, rotuloDe, limite) {
+    var m = {};
+    linhasDetalhe(b).forEach(function (l) {
+      var t = m[l[1]] = m[l[1]] || { nome: rotuloDe ? rotuloDe(l[1]) : l[1], investimento: 0, impressoes: 0, cliques: 0, conversoes: 0 };
+      t.investimento += l[2]; t.impressoes += l[3]; t.cliques += l[4]; t.conversoes += l[5];
+    });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (x, y) { return y.cliques - x.cliques || y.impressoes - x.impressoes; }).slice(0, limite || 50);
+  }
+  function tabelaDetalhe(linhas, cab) { return linhas.length ? tabelaAds(linhas, cab) : ''; }
+  function tabelaPalavras(limite) {
+    var nota = {}; ((ads && ads.detalhe && ads.detalhe.qualidade) || []).forEach(function (q) { nota[q[0]] = Math.max(nota[q[0]] || 0, q[1]); });
+    var P = detalheAds('palavra', null, limite);
+    return !P.length ? '' : lista(P.map(function (l) {
+      return { nome: l.nome, valor: l.cliques, cols: [nota[l.nome] || '—', fmt(l.cliques), custo(l.investimento, l.cliques), dec1(l.conversoes), custo(l.investimento, l.conversoes), reais(l.investimento)] };
+    }), ['Palavra', 'Nota', 'Cliques', 'Custo por clique', 'Conversões', 'Custo por conversão', 'Investido']);
+  }
+  function tabelaCurta(linhas, cab) {
+    return !linhas.length ? '' : lista(linhas.map(function (l) { return { nome: l.nome, valor: l.cliques, cols: [fmt(l.cliques), dec1(l.conversoes), custo(l.investimento, l.conversoes)] }; }), [cab, 'Cliques', 'Conversões', 'Custo por conversão']);
+  }
+  function tabelaIdade() { return tabelaCurta(detalheAds('idade', function (k) { return IDADE[k] || k; }), 'Idade'); }
+  function tabelaAparelho() { return tabelaCurta(detalheAds('aparelho', function (k) { return APARELHO[k] || 'Outro'; }), 'Aparelho'); }
+  function tabelaSemana(c) {
+    var s = [1, 2, 3, 4, 5, 6, 0].map(function (d) { return { nome: DIAS_LONGO[d], investimento: 0, impressoes: 0, cliques: 0, conversoes: 0, d: d }; });
+    c.dias.forEach(function (l) { var d = new Date(l.dia + 'T00:00:00').getDay(), t = s.filter(function (x) { return x.d === d; })[0]; t.investimento += l.investimento; t.cliques += l.cliques; t.conversoes += l.conversoes; });
+    return c.dias.length < 7 ? '' : tabelaCurta(s, 'Dia');
+  }
+  function tabelaAcoes() {
+    var A = detalheAds('acao'), t = A.reduce(function (s, x) { return s + x.conversoes; }, 0);
+    A.sort(function (x, y) { return y.conversoes - x.conversoes; });
+    return !A.length ? '' : lista(A.map(function (x) { return { nome: x.nome, valor: x.conversoes, cols: [dec1(x.conversoes), pctTxt(x.conversoes, t)] }; }), ['Tipo', 'Conversões', '%']);
+  }
+  function tabelaAnuncios() {
+    var info = {}; ((ads && ads.detalhe && ads.detalhe.anuncios) || []).forEach(function (a) { info[a.id] = a; });
+    return tabelaDetalhe(detalheAds('anuncio', function (id) { return (info[id] || {}).titulo || 'Anúncio ' + id; }), 'Anúncio');
+  }
+  // O Google dá a parcela por dia; o período soma as buscas possíveis (impressões ÷ parcela).
+  function parcelaAds() {
+    var poss = 0, ap = 0, verba = 0, pos = 0;
+    linhasDetalhe('parcela').forEach(function (l) { if (!l[3]) return; var e = l[2] / l[3]; poss += e; ap += l[2]; verba += e * l[4]; pos += e * l[5]; });
+    return poss ? { apareceu: ap / poss * 100, verba: verba / poss * 100, posicao: pos / poss * 100 } : null;
+  }
+  function tabelaParcela() {
+    var p = parcelaAds(); if (!p) return '';
+    return lista([['Apareceu', p.apareceu], ['Não apareceu porque a verba do dia acabou', p.verba], ['Não apareceu por posição (lance e qualidade)', p.posicao]].map(function (x) {
+      return { nome: x[0], valor: x[1], cols: [Math.round(x[1]) + '%'] };
+    }), ['', 'das buscas']) + '<p class="desc" style="margin-top:10px">Valores aproximados: o Google arredonda para 10% quando a presença é menor que isso.</p>';
+  }
+  function mapaAds() {
+    var m = {}; linhasDetalhe('hora').forEach(function (l) { var k = new Date(l[0] + 'T00:00:00').getDay() + '-' + l[1]; m[k] = (m[k] || 0) + l[4]; });
+    var H = Object.keys(m).filter(function (k) { return m[k]; }).map(function (k) { return { dia: +k.split('-')[0], hora: +k.split('-')[1], n: m[k] }; });
+    return H.length ? mapaCalor(H, 'clique') : '';
+  }
+  // Nome da campanha a partir do código que vem no link do anúncio.
+  function nomeCampanha(v) { var c = ((ads && ads.campanhas) || []).filter(function (x) { return x.id === v; }).pop(); return c ? c.nome : v; }
   function serieAds(c, chaves, unidade, campo) {
     var m = {}; c.dias.forEach(function (l) { var k = chaveDeDia(l.dia, unidade) || l.dia; m[k] = (m[k] || 0) + l[campo]; });
     return chaves.map(function (k) { return Math.round((m[k] || 0) * 10) / 10; });
@@ -707,6 +816,15 @@
     $('#t-ads-camp').innerHTML = tabelaAds(c.campanhas, 'Campanha', 'Sem detalhe por campanha neste período.');
     $('#ads-termos-desc').textContent = textoTermos();
     $('#t-ads-termos').innerHTML = tabelaAds(termosAds(15), 'Pesquisa', 'Nenhuma pesquisa registrada ainda.');
+    bloco('t-ads-palavras', tabelaPalavras(20));
+    bloco('t-ads-parcela', tabelaParcela());
+    bloco('t-ads-cidades', tabelaDetalhe(detalheAds('cidade', null, 15), 'Cidade'));
+    bloco('t-ads-anuncios', tabelaAnuncios());
+    bloco('t-ads-semana', tabelaSemana(c));
+    bloco('t-ads-acoes', tabelaAcoes());
+    bloco('t-ads-aparelho', tabelaAparelho());
+    bloco('t-ads-idade', tabelaIdade());
+    bloco('t-ads-horas', mapaAds());
     var e = eixoAds();
     grafico('g-ads', 'line', {
       labels: e.chaves.map(function (k) { return rotulo(k, e.u); }),
@@ -718,7 +836,7 @@
   }
   function relatorioAds(d) {
     var c = resumoAds(d); if (!c || !c.dias.length) return '';
-    var e = eixoAds(), termos = termosAds(8);
+    var e = eixoAds(), termos = termosAds(6);
     return '<div class="r-bloco"><h3>Resultado dos anúncios no Google</h3><p class="desc">' + textoAds(c) + '</p><div class="r-kpis" style="margin-top:0;grid-template-columns:repeat(5,1fr)">' +
       itensAds(c).map(function (i) { return '<div class="r-kpi"><div class="rot">' + i[0] + '</div><div class="val" style="font-size:19px">' + i[1] + '</div><div class="r-det">' + i[2] + '</div>' + (i[3] ? '<span class="pill ' + i[3].cls + '">' + i[3].txt + '</span>' : '') + '</div>'; }).join('') + '</div></div>' +
       '<div class="r-bloco"><h3>Cliques e conversões ao longo do período</h3><div class="r-leg"><span><i style="background:' + COR_CLIQUE + '"></i>Cliques no anúncio</span><span><i style="background:' + COR_CONV + '"></i>Conversões</span></div>' +
@@ -729,10 +847,23 @@
 
   // ---------- contatos ----------
   var STATUS = { novo: 'Novo', atendimento: 'Em atendimento', cliente: 'Virou cliente', perdido: 'Não fechou', sem_direito: 'Sem direito', sem_resposta: 'Não respondeu', teste: 'Teste (não conta)' };
+  var MOTIVOS = { honorarios: 'Honorários', outro_advogado: 'Escolheu outro advogado', desistiu: 'Desistiu do pedido', sem_documentos: 'Faltou documento', outro: 'Outro motivo' };
   var SERVICOS = { salario_maternidade: 'Salário-maternidade', beneficio_negado: 'O INSS negou o pedido', gravidez_risco: 'Afastamento por gravidez de risco', bpc_loas: 'BPC para filho com deficiência', pensao_morte: 'Pensão por morte', aposentadoria_rural: 'Aposentadoria rural da mulher', outro: 'Outro assunto no INSS' };
   var servico = function (s) { return SERVICOS[s] || s; };
   $('#l-status').innerHTML = '<option value="">Todas as situações</option>' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '">' + STATUS[s] + '</option>'; }).join('');
   function fone(t) { var m = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(t); return m ? '(' + m[1] + ') ' + m[2] + '-' + m[3] : t; }
+  // honorários de quem virou cliente e motivo de quem não fechou
+  function extraSituacao(l) {
+    if (l.status === 'cliente') return '<input class="extra" type="text" inputmode="decimal" data-campo="valor" value="' + (l.valor == null ? '' : l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })) + '" placeholder="Honorários (R$)" aria-label="Honorários de ' + esc(l.nome) + '">';
+    if (l.status === 'perdido') return '<select class="extra" data-campo="motivo" aria-label="Motivo de ' + esc(l.nome) + '"><option value="">Motivo</option>' + Object.keys(MOTIVOS).map(function (m) { return '<option value="' + m + '"' + (m === l.motivo ? ' selected' : '') + '>' + MOTIVOS[m] + '</option>'; }).join('') + '</select>';
+    return '';
+  }
+  // "1.500,50", "1500.50" ou "R$ 1.500" viram número; vazio apaga; texto inválido devolve NaN
+  function lerValor(t) {
+    t = t.replace(/[R$\s]/g, ''); if (!t) return null;
+    if (t.indexOf(',') > -1) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return /^\d+(\.\d+)?$/.test(t) ? Math.round(t * 100) / 100 : NaN;
+  }
   function leadsVisiveis() {
     var b = $('#l-busca').value.trim().toLowerCase(), num = b.replace(/\D/g, ''), s = $('#l-status').value;
     return leads.filter(function (l) { return (!s || l.status === s) && (!b || l.nome.toLowerCase().indexOf(b) > -1 || (num && l.telefone.indexOf(num) > -1)); });
@@ -748,8 +879,8 @@
         return '<tr data-id="' + l.id + '"><td class="num">' + new Date(l.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</td>' +
           '<td><span class="nome">' + esc(l.nome) + '</span><br><a href="https://wa.me/' + esc(l.telefone) + '" target="_blank" rel="noopener noreferrer">' + esc(fone(l.telefone)) + '</a>' + (l.na_planilha ? '' : '<br><span class="alerta">não chegou à planilha</span>') + '</td>' +
           '<td>' + esc(servico(l.servico)) + (l.perfil ? '<br><span class="sec">' + esc(l.perfil) + '</span>' : '') + '</td>' +
-          '<td>' + (l.importado ? 'Planilha<br><span class="sec">origem não registrada' : esc(l.origem) + [l.utm_campaign && 'Campanha: ' + l.utm_campaign, l.utm_term && 'Palavra: ' + l.utm_term, 'Botão: ' + nome(l.cta_origin)].filter(Boolean).map(function (x) { return '<br><span class="sec">' + esc(x) + '</span>'; }).join('') + '<span>') + '</span></td>' +
-          '<td><select data-campo="status" class="st-' + l.status + '" aria-label="Situação de ' + esc(l.nome) + '">' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + STATUS[s] + '</option>'; }).join('') + '</select></td>' +
+          '<td>' + (l.importado ? 'Planilha<br><span class="sec">origem não registrada' : esc(l.origem) + [l.utm_campaign && 'Campanha: ' + nomeCampanha(l.utm_campaign), l.utm_term && 'Palavra: ' + l.utm_term, 'Botão: ' + nome(l.cta_origin)].filter(Boolean).map(function (x) { return '<br><span class="sec">' + esc(x) + '</span>'; }).join('') + '<span>') + '</span></td>' +
+          '<td><select data-campo="status" class="st-' + l.status + '" aria-label="Situação de ' + esc(l.nome) + '">' + Object.keys(STATUS).map(function (s) { return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + STATUS[s] + '</option>'; }).join('') + '</select>' + extraSituacao(l) + '</td>' +
           '<td><input type="text" data-campo="nota" maxlength="500" value="' + esc(l.nota) + '" placeholder="Anotar" aria-label="Observação sobre ' + esc(l.nome) + '"></td>' +
           '<td class="n"><button class="x" type="button" data-apagar>apagar</button></td></tr>';
       }).join('') + '</tbody></table>';
@@ -758,9 +889,10 @@
   $('#l-status').addEventListener('change', desenharLeads);
   $('#t-leads').addEventListener('change', function (e) {
     var campo = e.target.dataset.campo, id = campo && e.target.closest('tr').dataset.id; if (!campo) return;
-    var corpo = { id: id }; corpo[campo] = e.target.value;
+    var corpo = { id: id }; corpo[campo] = campo === 'valor' ? lerValor(e.target.value) : e.target.value;
+    if (campo === 'valor' && corpo.valor !== null && isNaN(corpo.valor)) { $('#l-msg').textContent = 'Não foi salvo: escreva o valor em reais, como 1.500,00.'; return; }
     enviarJSON('/api/painel/leads', 'PATCH', corpo)
-      .then(function () { $('#l-msg').textContent = 'Salvo.'; return campo === 'status' ? carregar() : leads.forEach(function (l) { if (l.id === id) l.nota = corpo.nota; }); })
+      .then(function () { $('#l-msg').textContent = 'Salvo.'; return campo !== 'nota' ? carregar() : leads.forEach(function (l) { if (l.id === id) l.nota = corpo.nota; }); })
       .catch(function (er) { $('#l-msg').textContent = 'Não foi salvo: ' + er.message; desenharLeads(); });
   });
   $('#t-leads').addEventListener('click', function (e) {
@@ -770,8 +902,8 @@
       .catch(function (er) { $('#l-msg').textContent = 'Não foi apagado: ' + er.message; });
   });
   $('#btn-leads-csv').addEventListener('click', function () {
-    baixarCsv([['Data', 'Nome', 'WhatsApp', 'Assunto', 'Perfil', 'De onde veio', 'Botão', 'Campanha', 'Palavra', 'Situação', 'Observação']].concat(leadsVisiveis().map(function (l) {
-      return [new Date(l.ts).toLocaleString('pt-BR'), l.nome, fone(l.telefone), servico(l.servico), l.perfil, l.importado ? 'Planilha' : l.origem, l.importado ? '' : nome(l.cta_origin), l.utm_campaign, l.utm_term, STATUS[l.status], l.nota];
+    baixarCsv([['Data', 'Nome', 'WhatsApp', 'Assunto', 'Perfil', 'De onde veio', 'Botão', 'Campanha', 'Palavra', 'Situação', 'Honorários (R$)', 'Motivo', 'Observação']].concat(leadsVisiveis().map(function (l) {
+      return [new Date(l.ts).toLocaleString('pt-BR'), l.nome, fone(l.telefone), servico(l.servico), l.perfil, l.importado ? 'Planilha' : l.origem, l.importado ? '' : nome(l.cta_origin), l.utm_campaign && nomeCampanha(l.utm_campaign), l.utm_term, STATUS[l.status], l.valor == null ? '' : l.valor.toFixed(2).replace('.', ','), MOTIVOS[l.motivo] || '', l.nota];
     })), 'Contatos Dra Josimara ');
   });
   $('#btn-importar').addEventListener('click', function () {
@@ -803,6 +935,34 @@
     return arr.map(function (x) { return { nome: rotuloDe(x.nome), valor: +x.n, cols: [fmt(x.n), pctTxt(+x.n, t)] }; });
   }
 
+  function tabelaAssuntos(d, n) {
+    var t = d.leadsServico.reduce(function (s, x) { return s + (+x.n); }, 0);
+    return lista(d.leadsServico.slice(0, n || 15).map(function (x) { return { nome: servico(x.nome), valor: +x.n, cols: [fmt(x.n), pctTxt(+x.n, t), fmt(x.clientes)] }; }), ['Assunto', 'Contatos', '%', 'Clientes'], 'Nenhum contato no período.');
+  }
+  var DDD = {}; [['SP', '11 12 13 14 15 16 17 18 19'], ['RJ', '21 22 24'], ['ES', '27 28'], ['MG', '31 32 33 34 35 37 38'], ['PR', '41 42 43 44 45 46'], ['SC', '47 48 49'], ['RS', '51 53 54 55'], ['DF', '61'], ['GO', '62 64'], ['TO', '63'], ['MT', '65 66'], ['MS', '67'], ['AC', '68'], ['RO', '69'], ['BA', '71 73 74 75 77'], ['SE', '79'], ['PE', '81 87'], ['AL', '82'], ['PB', '83'], ['RN', '84'], ['CE', '85 88'], ['PI', '86 89'], ['PA', '91 93 94'], ['AM', '92 97'], ['RR', '95'], ['AP', '96'], ['MA', '98 99']]
+    .forEach(function (e) { e[1].split(' ').forEach(function (n) { DDD[n] = e[0]; }); });
+  var ESTADO = { SP: 'São Paulo', RJ: 'Rio de Janeiro', ES: 'Espírito Santo', MG: 'Minas Gerais', PR: 'Paraná', SC: 'Santa Catarina', RS: 'Rio Grande do Sul', DF: 'Distrito Federal', GO: 'Goiás', TO: 'Tocantins', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', AC: 'Acre', RO: 'Rondônia', BA: 'Bahia', SE: 'Sergipe', PE: 'Pernambuco', AL: 'Alagoas', PB: 'Paraíba', RN: 'Rio Grande do Norte', CE: 'Ceará', PI: 'Piauí', PA: 'Pará', AM: 'Amazonas', RR: 'Roraima', AP: 'Amapá', MA: 'Maranhão' };
+  function estados(d) {
+    var m = {}, t = 0;
+    (d.leadsDdd || []).forEach(function (x) { var u = ESTADO[DDD[x.ddd]] || 'Não identificado', e = m[u] = m[u] || { nome: u, n: 0, clientes: 0 }; e.n += +x.n; e.clientes += +x.clientes; t += +x.n; });
+    return { total: t, linhas: Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.n - a.n; }) };
+  }
+  function tabelaEstados(d, n) {
+    var E = estados(d);
+    return lista(E.linhas.slice(0, n).map(function (e) { return { nome: e.nome, valor: e.n, cols: [fmt(e.n), pctTxt(e.n, E.total), fmt(e.clientes)] }; }), ['Estado', 'Contatos', '%', 'Clientes'], 'Nenhum contato no período.');
+  }
+  function tabelaPalavrasVisita(d) {
+    return !(d.palavras || []).length ? '' : lista(d.palavras.map(function (p) { return { nome: p.nome, valor: +p.visitas, cols: [fmt(p.visitas), fmt(p.contatos), pctTxt(p.contatos, p.visitas)] }; }), ['Palavra', 'Visitas', 'Contatos', 'Viraram contato']);
+  }
+  function tabelaMeses(d, n) {
+    var porMes = {}; ((ads && ads.dias) || []).forEach(function (l) { var k = l.dia.slice(0, 7); porMes[k] = (porMes[k] || 0) + l.investimento; });
+    var temValor = (d.leadsMes || []).some(function (m) { return +m.honorarios; });
+    return lista((d.leadsMes || []).slice(0, n).map(function (m) {
+      var inv = porMes[m.mes] || 0, nomeMes = NOME_MES[+m.mes.slice(5) - 1];
+      return { nome: nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1) + ' de ' + m.mes.slice(0, 4), valor: +m.n, cols: [fmt(m.n), fmt(m.clientes), pctTxt(m.clientes, m.n), inv ? reais(inv) : '—', inv ? custo(inv, +m.n) : '—', inv ? custo(inv, +m.clientes) : '—'].concat(temValor ? [reais(m.honorarios)] : []) };
+    }), ['Mês', 'Contatos', 'Clientes', 'Fecharam', 'Investido', 'Por contato', 'Por cliente'].concat(temValor ? ['Honorários'] : []), 'Nenhum contato ainda.');
+  }
+
   // ---------- início da medição ----------
   // Contatos e Google Ads têm histórico anterior à medição das visitas.
   function inicioMedicao(d) { return d.primeiroEvento ? d0(new Date(d.primeiroEvento)) : d0(new Date()); }
@@ -825,7 +985,10 @@
     if (cp && cp.total.n) f.push('No Google Ads foram <b>' + reais(cp.total.investimento) + ' investidos</b>, com ' + fmt(cp.total.cliques) + ' cliques e <b>' + dec1(cp.total.conversoes) + ' conversões</b>' + (cp.total.conversoes ? ', a ' + custo(cp.total.investimento, cp.total.conversoes) + ' cada' : '') + '.');
     var S = d.leadsServico || [];
     if (S.length) f.push('O assunto mais procurado foi <b>' + esc(servico(S[0].nome)) + '</b>, com ' + fmt(S[0].n) + ' de ' + fmt(r.leads) + ' contatos.');
-    if (+r.clientes) f.push('<b>' + fmt(r.clientes) + (+r.clientes === 1 ? ' contato virou cliente' : ' contatos viraram clientes') + '</b> até agora.');
+    if (+r.clientes) f.push('<b>' + fmt(r.clientes) + (+r.clientes === 1 ? ' contato virou cliente' : ' contatos viraram clientes') + '</b> até agora' + (+r.com_valor ? ', com <b>' + reais(r.honorarios) + '</b> em honorários informados' : '') + '.');
+    var LH = {}; (d.leadsHoras || []).forEach(function (h) { LH[h.dia] = (LH[h.dia] || 0) + (+h.n); });
+    var ld = Object.keys(LH).sort(function (x, y) { return LH[y] - LH[x]; }), E = estados(d);
+    if (+r.leads >= 10) f.push('O dia que mais traz contatos é <b>' + DIAS_LONGO[ld[0]] + '</b>' + (E.linhas.length ? ', e o estado com mais contatos é <b>' + E.linhas[0].nome + '</b> (' + pctTxt(E.linhas[0].n, E.total) + ')' : '') + '.');
     var L = d.links || [], tot = L.reduce(function (s, l) { return s + (+l.cliques); }, 0);
     if (parcial) f.push('As visitas à página são medidas desde ' + br(inicioMedicao(d)) + '. Antes dessa data, o painel tem os contatos e o Google Ads.');
     if (L.length) f.push('O botão mais usado foi <b>' + esc(nome(L[0].alvo)) + '</b>, com ' + fmt(L[0].cliques) + (+L[0].cliques === 1 ? ' clique (' : ' cliques (') + pctTxt(+L[0].cliques, tot) + ' do total).');
@@ -848,10 +1011,20 @@
     var porContato = function (t, n) { return +n && t.investimento ? t.investimento / n : 0; };
     var custoAgora = c ? porContato(c.total, r.leads) : 0, custoAntes = c ? porContato(c.ant, a.leads) : 0;
     return [
-      ['Contatos recebidos', fmt(r.leads), 'formulários enviados', variacao(r.leads, a.leads)],
+      ['Contatos recebidos', fmt(r.leads), 'de ' + fmt(r.pessoas_contato) + (+r.pessoas_contato === 1 ? ' pessoa' : ' pessoas diferentes'), variacao(r.leads, a.leads)],
       ['Em atendimento', fmt(emAtend), 'conversas em andamento', null],
       ['Viraram clientes', fmt(r.clientes), pctTxt(r.clientes, r.leads) + ' dos contatos', null],
       ['Investimento por contato', custoAgora ? reais(custoAgora) : '—', 'Google Ads dividido por todos os contatos', custoAgora && custoAntes ? variacao(custoAgora, custoAntes, false, true) : null]
+    ];
+  }
+  function itensNegocio(d) {
+    var r = d.resumo || {}, a = d.anterior || {}, c = resumoAds(d), inv = c ? c.total.investimento : 0, invA = c ? c.ant.investimento : 0;
+    var por = function (v, n) { return +n && v ? v / n : 0; }, cli = por(inv, r.clientes), cliA = por(invA, a.clientes), h = +r.honorarios;
+    return [
+      ['Investimento por cliente', cli ? reais(cli) : '—', cli ? 'Google Ads dividido pelos clientes' : 'nenhum cliente marcado no período', cli && cliA ? variacao(cli, cliA, false, true) : null],
+      ['Honorários fechados', +r.com_valor ? reais(h) : '—', +r.com_valor ? fmt(r.com_valor) + ' de ' + fmt(r.clientes) + ' clientes com valor informado' : 'informe o valor na aba Contatos', +r.com_valor && +a.com_valor ? variacao(h, a.honorarios) : null],
+      ['Retorno do investimento', +r.com_valor && inv ? dec1(h / inv) + 'x' : '—', +r.com_valor && inv ? reais(h / inv) + ' para cada R$ 1' + (+r.com_valor < +r.clientes ? ', só com os valores já informados' : '') : 'aparece com os honorários', null],
+      ['Tempo até o retorno', +r.respondidos ? duracao(r.tempo_retorno) : '—', +r.respondidos ? 'até mudar a situação; metade foi mais rápida' : 'conta quando a situação sai de "Novo"', null]
     ];
   }
   function itensVisitas(d) {
@@ -875,6 +1048,7 @@
 
     var desenhaKpi = function (i) { return kpi(i[0], i[1], i[2], i[3]); };
     $('#kpis').innerHTML = itensContatos(d).map(desenhaKpi).join('');
+    $('#kpis-negocio').innerHTML = itensNegocio(d).map(desenhaKpi).join('');
     $('#kpis2').innerHTML = temVisitas ? itensVisitas(d).map(desenhaKpi).join('') : '';
 
     var unidade = $('#agrupar').value;
@@ -898,7 +1072,12 @@
     desenharAds(d);
     desenharLeads();
     $('#t-etapas').innerHTML = lista(etapas(d), ['Etapa', 'Visitas', '%']);
-    $('#t-assuntos').innerHTML = lista(contagem(d.leadsServico, servico), ['Assunto', 'Contatos', '%'], 'Nenhum contato no período.');
+    $('#t-assuntos').innerHTML = tabelaAssuntos(d);
+    $('#calor-contatos').innerHTML = mapaCalor(d.leadsHoras || [], 'contato');
+    $('#t-estados').innerHTML = tabelaEstados(d, 10);
+    $('#t-meses').innerHTML = tabelaMeses(d, 13);
+    bloco('t-motivos', d.leadsMotivo.length ? lista(contagem(d.leadsMotivo, function (m) { return MOTIVOS[m] || m; }), ['Motivo', 'Contatos', '%']) : '');
+    bloco('t-palavras', tabelaPalavrasVisita(d));
     $('#t-leads-origem').innerHTML = lista(contagem(d.leadsOrigem, String), ['Canal', 'Contatos', '%'], 'Nenhum contato no período.');
     $('#t-leads-botao').innerHTML = lista(contagem(d.leadsBotao, nome), ['Botão', 'Contatos', '%'], 'Nenhum contato no período.');
     $('#t-leads-status').innerHTML = lista(contagem(d.leadsStatus, function (s) { return STATUS[s] || s; }), ['Situação', 'Contatos', '%'], 'Nenhum contato no período.');
@@ -913,7 +1092,7 @@
     var simples = function (arr) { var t = arr.reduce(function (s, x) { return s + (+x.visitantes); }, 0); return lista(arr.map(function (x) { return { nome: x.nome, valor: +x.visitantes, cols: [pctTxt(+x.visitantes, t)] }; }), ['', '%']); };
     $('#t-disp').innerHTML = simples(d.dispositivos || []);
 
-    $('#calor').innerHTML = mapaCalor(d.horas || [], true);
+    $('#calor').innerHTML = mapaCalor(d.horas || [], 'acesso');
     $('#rolagem').innerHTML = funil(d.rolagem);
 
     $('#rodape').textContent = notaMetodo(d);
@@ -922,19 +1101,20 @@
     return 'As visitas são medidas pela própria página, sem cookies; robôs e navegadores que já abriram este painel não entram na conta. ' +
       (d.primeiroEvento ? 'Dados coletados desde ' + br(new Date(d.primeiroEvento)) + '. ' : '') + 'Atualizado em ' + new Date().toLocaleString('pt-BR') + '.';
   }
-  function mapaCalor(horas, telas) {
+  function mapaCalor(horas, o) {
+    o = o || 'acesso';
     var hm = {}, mx = 0; horas.forEach(function (h) { hm[h.dia + '-' + h.hora] = +h.n; mx = Math.max(mx, +h.n); });
-    if (!mx) return '<div class="vazio">Sem acessos no período.</div>';
+    if (!mx) return '<div class="vazio">Sem ' + o + 's no período.</div>';
     var html = '<div class="calor"><div></div>';
     for (var h = 0; h < 24; h++) html += '<div class="h">' + (h % 3 === 0 ? h + 'h' : '') + '</div>';
     [1, 2, 3, 4, 5, 6, 0].forEach(function (dia) {
       html += '<div class="d">' + DIAS[dia] + '</div>';
       for (var h2 = 0; h2 < 24; h2++) {
         var n = hm[dia + '-' + h2] || 0, op = n / mx;
-        html += '<div class="c" title="' + DIAS[dia] + ', ' + h2 + 'h: ' + n + ' acesso(s)" style="' + (n ? 'background:rgba(29,95,191,' + (0.15 + op * 0.85).toFixed(2) + ')' : '') + '"></div>';
+        html += '<div class="c" title="' + DIAS[dia] + ', ' + h2 + 'h: ' + n + ' ' + o + (n === 1 ? '' : 's') + '" style="' + (n ? 'background:rgba(29,95,191,' + (0.15 + op * 0.85).toFixed(2) + ')' : '') + '"></div>';
       }
     });
-    return html + '</div><div class="escala">menos <i></i> mais · máx. ' + mx + ' acessos numa hora</div>';
+    return html + '</div><div class="escala">menos <i></i> mais · máx. ' + mx + ' ' + o + (mx === 1 ? '' : 's') + ' numa hora</div>';
   }
   function funil(ro) {
     ro = ro || { sessoes: 0, faixas: {} };
@@ -1044,9 +1224,9 @@
     var p1 = '<div class="r-pagina">' +
       '<div class="r-capa"><div class="r-logo"><img src="/painel-administrativo/logo.png" alt=""></div><div><div class="r-tit">Relatório de desempenho</div><div class="r-sub">Dra. Josimara Lima · josimaralimadv.com.br</div></div></div>' +
       '<div class="r-meta"><div><span>Período</span><b>' + textoPeriodo() + '</b></div><div><span>Comparação</span><b>' + textoComparacao() + '</b></div><div><span>Emitido em</span><b>' + hoje + '</b></div></div>' +
-      '<div class="r-bloco"><h3>Resumo do período</h3><ul class="r-frases">' + frasesAtuais.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="r-bloco"><h3>Resumo do período</h3><ul class="r-frases">' + frasesAtuais.slice(0, 7).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
       '<div class="r-kpis">' +
-        itensContatos(d).concat(temVisitas ? itensVisitas(d) : []).map(k).join('') +
+        itensContatos(d).concat(itensNegocio(d).filter(function (i) { return i[1] !== '—'; }), temVisitas ? itensVisitas(d) : []).map(k).join('') +
       '</div>' +
       '<div class="r-bloco"><h3>' + (temVisitas ? 'Pessoas e contatos' : 'Contatos') + ' ao longo do período</h3><div class="r-leg">' + (temVisitas ? '<span><i style="background:#1d5fbf"></i>Pessoas que acessaram</span><span><i style="background:#f47230"></i>Aberturas do formulário</span>' : '') + '<span><i style="background:#008a17"></i>Contatos recebidos</span></div>' +
         svgLinha(rot, (!temVisitas ? [] : [
@@ -1054,16 +1234,28 @@
           { cor: '#f47230', data: chaves.map(function (kk) { return +(mapa[kk] || {}).cliques || 0; }) }
         ]).concat([
           { cor: '#008a17', data: chaves.map(function (kk) { return ml[kk] || 0; }) }
-        ]), 714, notas.length ? 250 : 300, marcasNotas(chaves, unidade)) +
+        ]), 714, (temVisitas ? 210 : 270) - (notas.length ? 50 : 0), marcasNotas(chaves, unidade)) +
         (notas.length ? '<ul class="r-notas">' + listaNotas(false) + '</ul>' : '') + '</div>' + pe + '</div>';
 
     var p2 = '<div class="r-pagina">' + cab('Contatos') +
       (temVisitas ? '<div class="r-bloco"><h3>Da visita ao contato</h3><p class="desc">Em que ponto as pessoas param antes de enviar o formulário.</p>' + lista(etapas(d), ['Etapa', 'Visitas', '%']) + '</div>' : '') +
-      '<div class="r-bloco"><h3>Assunto dos contatos</h3><p class="desc">O que a pessoa marcou no formulário.</p>' + lista(contagem(d.leadsServico.slice(0, 8), servico), ['Assunto', 'Contatos', '%'], 'Nenhum contato no período.') + '</div>' +
+      '<div class="r-bloco"><h3>Assunto dos contatos</h3><p class="desc">O que a pessoa marcou no formulário e quantos viraram clientes.</p>' + tabelaAssuntos(d, 7) + '</div>' +
       '<div class="r-tres" style="grid-template-columns:' + (temVisitas ? '1fr 1fr' : '1fr') + '">' + (temVisitas ? '<div class="r-bloco"><h3>De onde vieram os contatos</h3>' + lista(contagem(d.leadsOrigem.slice(0, 6), String), ['Canal', 'Contatos', '%'], 'Nenhum contato no período.') + '</div>' : '') +
       '<div class="r-bloco"><h3>Situação do atendimento</h3>' + lista(contagem(d.leadsStatus, function (s) { return STATUS[s] || s; }), ['Situação', 'Contatos', '%'], 'Nenhum contato no período.') + '</div></div>' +
       (temVisitas ? '' : metodo) + pe + '</div>';
 
+    var pCont = +r.leads || (d.leadsMes || []).length ? '<div class="r-pagina">' + cab('Contatos em detalhe') +
+      '<div class="r-bloco"><h3>Mês a mês</h3><p class="desc">O cliente conta no mês em que o contato chegou.</p>' + tabelaMeses(d, 6) + '</div>' +
+      '<div class="r-bloco"><h3>Estado dos contatos</h3><p class="desc">Pelo DDD do telefone.</p>' + tabelaEstados(d, 6) + '</div>' +
+      '<div class="r-bloco"><h3>Dias e horários em que os contatos chegam</h3>' + mapaCalor(d.leadsHoras || [], 'contato') + '</div>' + pe + '</div>' : '';
+    var rb = function (t, h) { return h ? '<div class="r-bloco"><h3>' + t + '</h3>' + h + '</div>' : ''; };
+    var par = function (a, b) { return !a || !b ? a + b : '<div class="r-tres" style="grid-template-columns:1fr 1fr">' + a + b + '</div>'; };
+    var cA = resumoAds(d), temDetalhe = anuncios && linhasDetalhe('palavra').length;
+    var pAds2 = temDetalhe ? '<div class="r-pagina">' + cab('Google Ads em detalhe') +
+      rb('Palavras da campanha', tabelaPalavras(6)) + rb('Cidades de quem clicou', tabelaDetalhe(detalheAds('cidade', null, 5), 'Cidade')) +
+      par(rb('Aparelho', tabelaAparelho()), rb('Idade', tabelaIdade())) + pe + '</div>' : '';
+    var pAds3 = temDetalhe ? '<div class="r-pagina">' + cab('Google Ads: presença e horários') +
+      rb('Presença nas buscas', tabelaParcela()) + par(rb('Dia da semana', tabelaSemana(cA)), rb('Tipo de conversão', tabelaAcoes())) + rb('Dias e horários dos cliques', mapaAds()) + pe + '</div>' : '';
     var pAds = anuncios ? '<div class="r-pagina">' + cab('Google Ads') + anuncios + pe + '</div>' : '';
 
     var pBot = '<div class="r-pagina">' + cab('Botões e origem') +
@@ -1081,7 +1273,7 @@
       '<div class="r-bloco"><h3>Até onde rolaram a página</h3>' + funil(d.rolagem) + '</div>' + metodo + pe + '</div>';
 
     // As páginas de visitas só entram quando houve medição no período.
-    var paginas = [p1, p2, pAds].concat(temVisitas ? [pBot, p3] : []).filter(Boolean);
+    var paginas = [p1, p2, pCont, pAds, pAds2, pAds3].concat(temVisitas ? [pBot, p3] : []).filter(Boolean);
     return '<div id="r-doc">' + paginas.map(function (p, i) { return p.replace('<span class="r-pag"></span>', '<span class="r-pag">' + (i + 1) + '/' + paginas.length + '</span>'); }).join('') + '</div>';
   }
 
@@ -1240,13 +1432,19 @@
     var bloco = function (cab, linhas) { if (linhas.length) L = L.concat([cab], linhas, [[]]); };
     var dec = function (n) { return (+n).toFixed(2).replace('.', ','); };
     bloco(['Indicador', 'Valor'], [['Pessoas que acessaram', r.visitantes], ['Visitas', r.visitas], ['Novas pessoas', r.novos], ['Tempo médio (s)', r.tempo_medio], ['Cliques nos botões', r.cliques],
-      ['Pessoas que clicaram', r.pessoas_clicaram], ['Contatos recebidos', r.leads], ['Viraram clientes', r.clientes], ['Taxa de conversão (%)', dec(pct(r.visitas_enviaram, r.visitas))]]);
+      ['Pessoas que clicaram', r.pessoas_clicaram], ['Contatos recebidos', r.leads], ['Viraram clientes', r.clientes], ['Honorários informados (R$)', dec(r.honorarios)], ['Taxa de conversão (%)', dec(pct(r.visitas_enviaram, r.visitas))]]);
     var cp = resumoAds(d), ad = function (n, t) { return [n, t.cliques, t.impressoes, dec(t.conversoes), dec(t.investimento)]; };
     if (cp && cp.dias.length) {
       bloco(['Google Ads', 'Cliques', 'Vezes exibido', 'Conversões', 'Investido (R$)'], [ad('Total', cp.total)].concat(cp.campanhas.map(function (c) { return ad(c.nome, c); })));
       bloco(['Google Ads por dia', 'Cliques', 'Vezes exibido', 'Conversões', 'Investido (R$)'], cp.dias.map(function (l) { return ad(diaBr(l.dia), l); }));
     }
-    bloco(['Assunto', 'Contatos'], d.leadsServico.map(function (x) { return [servico(x.nome), x.n]; }));
+    [['palavra', 'Palavra da campanha'], ['termo', 'Pesquisa'], ['cidade', 'Cidade do clique'], ['aparelho', 'Aparelho', APARELHO], ['idade', 'Idade', IDADE]].forEach(function (b) {
+      bloco([b[1], 'Cliques', 'Vezes exibido', 'Conversões', 'Investido (R$)'], detalheAds(b[0], function (k) { return (b[2] || {})[k] || k; }, 1000).map(function (l) { return ad(l.nome, l); }));
+    });
+    bloco(['Assunto', 'Contatos', 'Clientes'], d.leadsServico.map(function (x) { return [servico(x.nome), x.n, x.clientes]; }));
+    bloco(['Estado', 'Contatos', 'Clientes'], estados(d).linhas.map(function (e) { return [e.nome, e.n, e.clientes]; }));
+    bloco(['Mês', 'Contatos', 'Clientes', 'Honorários (R$)'], d.leadsMes.map(function (m) { return [m.mes, m.n, m.clientes, dec(m.honorarios)]; }));
+    bloco(['Palavra que trouxe a visita', 'Visitas', 'Contatos'], d.palavras.map(function (p) { return [p.nome, p.visitas, p.contatos]; }));
     bloco(['Botão', 'Cliques', 'Pessoas'], d.links.map(function (l) { return [nome(l.alvo), l.cliques, l.pessoas]; }));
     bloco(['Canal', 'Pessoas', 'Cliques'], d.origens.map(function (o) { return [o.origem, o.visitantes, o.cliques]; }));
     bloco(['Cidade', 'Estado', 'Pessoas'], d.cidades.map(function (c) { return [c.cidade, c.estado, c.visitantes]; }));

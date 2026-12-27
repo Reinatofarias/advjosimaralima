@@ -154,6 +154,9 @@ npm run start
 - **Planilha:** o botão "Importar da planilha" (aba Contatos) recebe a planilha colada e pode ser repetido (`lib/painel/planilha.ts`). Esses contatos ficam sem origem e sem botão, porque a planilha não guarda isso.
 - **Medição:** `components/analytics/Medicao.tsx` envia para `/api/t`. Eventos têm retenção de 13 meses; contatos ficam até serem apagados no painel.
 - **Google Ads:** vem do Origo OS (`/api/metricas/google`), que reconhece este projeto pelo token OIDC da Vercel. Só responde ao site em produção, não às prévias.
+- **Detalhe do Google Ads:** palavra, pesquisa, cidade, horário, aparelho, idade, anúncio e presença nas buscas chegam no campo `detalhe`, enviado pela versão 5 do script (Origo OS, Configurações). Sem ele, esses blocos ficam escondidos.
+- **Campanha e palavra no link:** a campanha usa o sufixo de URL final `utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_content={creative}&utm_term={keyword}`. O painel troca o código da campanha pelo nome.
+- **Honorários, motivo e tempo de retorno:** preenchidos na aba Contatos (`valor`, `motivo`, `respondido_em` em `leads`).
 - **Prévias:** visitas contam como internas e contatos entram como "Teste".
 
 ---
