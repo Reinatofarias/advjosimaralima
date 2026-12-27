@@ -14,7 +14,10 @@ export function sanitizeString(input: string): string {
  * Aplica máscara de telefone brasileiro: (00) 00000-0000 ou (00) 0000-0000
  */
 export function maskPhoneBR(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11);
+  let digits = value.replace(/\D/g, '');
+  // Quem digita ou preenche com +55 passa de 11 dígitos: tira o 55 em vez de cortar o final do número
+  if (digits.length > 11 && digits.startsWith('55')) digits = digits.slice(2);
+  digits = digits.slice(0, 11);
 
   if (digits.length <= 2) {
     return digits.length > 0 ? `(${digits}` : '';
